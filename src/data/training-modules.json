@@ -1,0 +1,219 @@
+{
+  "modules": [
+    {
+      "id": "mod-1",
+      "title": "Código de Vestimenta para Telemedicina",
+      "description": "Aprenda as normas de vestimenta adequadas para atendimentos via telemedicina, incluindo cores, estilos e acessórios permitidos.",
+      "categoryId": "cat-2",
+      "thumbnail": "/thumbnails/vestimenta.jpg",
+      "isPublished": true,
+      "order": 1,
+      "estimatedDuration": 30,
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-20T14:30:00Z",
+      "createdBy": "user-1",
+      "contents": [
+        {
+          "id": "content-1-1",
+          "type": "text",
+          "title": "Introdução às Normas de Vestimenta",
+          "data": "# Normas de Vestimenta para Telemedicina\n\n## Por que a vestimenta importa?\n\nA apresentação visual em uma consulta de telemedicina é tão importante quanto em uma consulta presencial. O paciente precisa sentir confiança no profissional que está atendendo.\n\n### Princípios Básicos\n\n1. **Profissionalismo**: Sua aparência deve transmitir seriedade e competência\n2. **Conforto**: Você precisa estar confortável para focar no atendimento\n3. **Adequação**: A vestimenta deve ser apropriada para o ambiente de saúde\n\n## Cores Recomendadas\n\n- **Branco**: Tradicional e associado à área da saúde\n- **Azul claro/marinho**: Transmite calma e confiança\n- **Cinza**: Neutro e profissional\n\n> ⚠️ **Evite**: Cores muito vibrantes, estampas chamativas ou roupas informais como camisetas com estampas.",
+          "order": 1,
+          "duration": 10
+        },
+        {
+          "id": "content-1-2",
+          "type": "text",
+          "title": "Vestimenta Adequada - Detalhes",
+          "data": "# Detalhes da Vestimenta\n\n## Para Médicos\n\n### Opção 1: Jaleco\n- Jaleco branco limpo e bem passado\n- Crachá de identificação visível\n- Camisa social por baixo\n\n### Opção 2: Roupa Social\n- Camisa social (cores neutras)\n- Blazer ou cardigã (opcional)\n- Evitar decotes ou roupas justas\n\n## Acessórios\n\n✅ **Permitidos**:\n- Relógio discreto\n- Brincos pequenos\n- Óculos (se necessário)\n- Estetoscópio visível\n\n❌ **Evitar**:\n- Joias chamativas\n- Piercings visíveis\n- Bonés ou chapéus\n- Óculos escuros\n\n## Cabelo e Maquiagem\n\n- Cabelo limpo e arrumado\n- Barba feita ou aparada\n- Maquiagem discreta\n- Unhas limpas e curtas",
+          "order": 2,
+          "duration": 10
+        },
+        {
+          "id": "content-1-3",
+          "type": "image",
+          "title": "Exemplos Visuais de Vestimenta",
+          "data": "/images/vestimenta-exemplos.jpg",
+          "order": 3,
+          "duration": 5
+        }
+      ],
+      "assessment": {
+        "id": "assess-1",
+        "title": "Avaliação - Código de Vestimenta",
+        "description": "Teste seus conhecimentos sobre as normas de vestimenta para telemedicina",
+        "passingScore": 70,
+        "maxAttempts": 3,
+        "timeLimit": 15,
+        "questions": [
+          {
+            "id": "q1",
+            "text": "Qual das seguintes cores é MAIS recomendada para vestimenta em telemedicina?",
+            "options": [
+              { "id": "q1-a", "text": "Vermelho vibrante" },
+              { "id": "q1-b", "text": "Branco ou azul claro" },
+              { "id": "q1-c", "text": "Amarelo fluorescente" },
+              { "id": "q1-d", "text": "Estampa de oncinha" }
+            ],
+            "correctOptionId": "q1-b",
+            "explanation": "Branco e azul claro são cores que transmitem profissionalismo e estão associadas à área da saúde."
+          },
+          {
+            "id": "q2",
+            "text": "O uso de jaleco em consultas de telemedicina é:",
+            "options": [
+              { "id": "q2-a", "text": "Obrigatório em todas as situações" },
+              { "id": "q2-b", "text": "Proibido por lei" },
+              { "id": "q2-c", "text": "Recomendado, mas não obrigatório" },
+              { "id": "q2-d", "text": "Apenas para pediatras" }
+            ],
+            "correctOptionId": "q2-c",
+            "explanation": "O jaleco é uma opção recomendada que transmite profissionalismo, mas roupa social adequada também é aceita."
+          },
+          {
+            "id": "q3",
+            "text": "Qual acessório deve ser EVITADO em consultas de telemedicina?",
+            "options": [
+              { "id": "q3-a", "text": "Estetoscópio" },
+              { "id": "q3-b", "text": "Crachá de identificação" },
+              { "id": "q3-c", "text": "Óculos de grau" },
+              { "id": "q3-d", "text": "Joias chamativas e grandes" }
+            ],
+            "correctOptionId": "q3-d",
+            "explanation": "Joias chamativas podem distrair o paciente e não transmitem profissionalismo adequado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod-2",
+      "title": "Ambiente de Trabalho para Telemedicina",
+      "description": "Configure seu ambiente de trabalho ideal para realizar consultas de telemedicina com qualidade e profissionalismo.",
+      "categoryId": "cat-3",
+      "thumbnail": "/thumbnails/ambiente.jpg",
+      "isPublished": true,
+      "order": 2,
+      "estimatedDuration": 25,
+      "createdAt": "2024-01-18T09:00:00Z",
+      "updatedAt": "2024-01-22T11:00:00Z",
+      "createdBy": "user-1",
+      "contents": [
+        {
+          "id": "content-2-1",
+          "type": "text",
+          "title": "Configurando seu Ambiente",
+          "data": "# Ambiente Ideal para Telemedicina\n\n## Requisitos Básicos\n\n### Iluminação\n- Luz frontal ou lateral (nunca atrás)\n- Evite janelas ao fundo\n- Prefira luz natural quando possível\n- Use ring light se necessário\n\n### Fundo\n- Parede lisa ou estante organizada\n- Evite fundos bagunçados\n- Cores neutras são preferíveis\n- Certificados e diplomas são bem-vindos\n\n### Som\n- Ambiente silencioso\n- Use headset com microfone\n- Evite eco e reverberação\n- Tenha backup de áudio\n\n## Equipamentos Necessários\n\n| Equipamento | Mínimo | Recomendado |\n|-------------|--------|-------------|\n| Câmera | HD 720p | Full HD 1080p |\n| Microfone | Integrado | Headset dedicado |\n| Internet | 5 Mbps | 25 Mbps+ |\n| Monitor | 21\" | 24\"+ |",
+          "order": 1,
+          "duration": 15
+        },
+        {
+          "id": "content-2-2",
+          "type": "text",
+          "title": "Checklist Pré-Consulta",
+          "data": "# Checklist Pré-Consulta\n\n## 15 minutos antes\n\n- [ ] Testar câmera e microfone\n- [ ] Verificar conexão de internet\n- [ ] Organizar ambiente visível\n- [ ] Verificar iluminação\n- [ ] Ter prontuário do paciente em mãos\n\n## 5 minutos antes\n\n- [ ] Estar posicionado na frente da câmera\n- [ ] Ajustar enquadramento (rosto centralizado)\n- [ ] Silenciar celular pessoal\n- [ ] Fechar outras aplicações\n- [ ] Água disponível\n\n## Durante a consulta\n\n- Manter contato visual (olhar para câmera)\n- Falar de forma clara e pausada\n- Confirmar que paciente está ouvindo bem\n- Fazer anotações discretamente",
+          "order": 2,
+          "duration": 10
+        }
+      ],
+      "assessment": {
+        "id": "assess-2",
+        "title": "Avaliação - Ambiente de Trabalho",
+        "description": "Verifique seus conhecimentos sobre configuração de ambiente para telemedicina",
+        "passingScore": 80,
+        "maxAttempts": 3,
+        "timeLimit": 10,
+        "questions": [
+          {
+            "id": "q2-1",
+            "text": "Qual é a posição ideal para a fonte de luz em consultas de telemedicina?",
+            "options": [
+              { "id": "q2-1-a", "text": "Atrás do médico" },
+              { "id": "q2-1-b", "text": "Frontal ou lateral ao médico" },
+              { "id": "q2-1-c", "text": "Debaixo da mesa" },
+              { "id": "q2-1-d", "text": "Não importa a posição" }
+            ],
+            "correctOptionId": "q2-1-b",
+            "explanation": "A luz frontal ou lateral ilumina adequadamente o rosto do médico, evitando sombras e contra-luz."
+          },
+          {
+            "id": "q2-2",
+            "text": "Qual velocidade de internet é RECOMENDADA para telemedicina?",
+            "options": [
+              { "id": "q2-2-a", "text": "1 Mbps" },
+              { "id": "q2-2-b", "text": "25 Mbps ou mais" },
+              { "id": "q2-2-c", "text": "Apenas Wi-Fi" },
+              { "id": "q2-2-d", "text": "Qualquer velocidade serve" }
+            ],
+            "correctOptionId": "q2-2-b",
+            "explanation": "Uma conexão de 25 Mbps ou mais garante qualidade de vídeo e áudio estáveis durante a consulta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod-3",
+      "title": "Ética em Telemedicina",
+      "description": "Princípios éticos fundamentais e regulamentação para atuação em telemedicina no Brasil.",
+      "categoryId": "cat-4",
+      "thumbnail": "/thumbnails/etica.jpg",
+      "isPublished": true,
+      "order": 3,
+      "estimatedDuration": 45,
+      "createdAt": "2024-02-01T08:00:00Z",
+      "updatedAt": "2024-02-05T16:00:00Z",
+      "createdBy": "user-1",
+      "contents": [
+        {
+          "id": "content-3-1",
+          "type": "text",
+          "title": "Regulamentação da Telemedicina",
+          "data": "# Regulamentação da Telemedicina no Brasil\n\n## Base Legal\n\n### Resolução CFM nº 2.314/2022\nEstabelece as normas técnicas concernentes à telemedicina.\n\n### Pontos Principais:\n\n1. **Definição**: Telemedicina é o exercício da medicina mediado por tecnologias\n2. **Modalidades**:\n   - Teleconsulta\n   - Teleinterconsulta\n   - Telediagnóstico\n   - Telecirurgia\n   - Telemonitoramento\n   - Teletriagem\n\n## Requisitos Obrigatórios\n\n- Cadastro no CRM do estado de atuação\n- Consentimento livre e esclarecido do paciente\n- Registro em prontuário eletrônico\n- Garantia de sigilo e privacidade\n- Assinatura digital (ICP-Brasil)\n\n## Limitações\n\n> ⚠️ **Atenção**: A telemedicina NÃO substitui o atendimento presencial quando este for clinicamente necessário.",
+          "order": 1,
+          "duration": 20
+        },
+        {
+          "id": "content-3-2",
+          "type": "text",
+          "title": "Sigilo e Privacidade",
+          "data": "# Sigilo e Privacidade na Telemedicina\n\n## LGPD na Saúde\n\nA Lei Geral de Proteção de Dados (Lei 13.709/2018) classifica dados de saúde como **dados sensíveis**, exigindo proteção especial.\n\n### Responsabilidades do Médico:\n\n1. **Consentimento**: Obter consentimento específico para coleta e tratamento de dados\n2. **Minimização**: Coletar apenas dados necessários\n3. **Segurança**: Usar plataformas com criptografia\n4. **Transparência**: Informar como os dados serão usados\n\n## Boas Práticas\n\n✅ **Faça**:\n- Use conexões seguras (VPN quando possível)\n- Confirme identidade do paciente\n- Evite discussões em locais públicos\n- Faça logout após cada sessão\n\n❌ **Evite**:\n- Gravar consultas sem consentimento\n- Compartilhar telas com dados de outros pacientes\n- Usar redes Wi-Fi públicas\n- Enviar dados por WhatsApp pessoal",
+          "order": 2,
+          "duration": 25
+        }
+      ],
+      "assessment": {
+        "id": "assess-3",
+        "title": "Avaliação - Ética em Telemedicina",
+        "description": "Teste seus conhecimentos sobre ética e regulamentação em telemedicina",
+        "passingScore": 80,
+        "maxAttempts": 2,
+        "timeLimit": 20,
+        "questions": [
+          {
+            "id": "q3-1",
+            "text": "Segundo a LGPD, dados de saúde são classificados como:",
+            "options": [
+              { "id": "q3-1-a", "text": "Dados públicos" },
+              { "id": "q3-1-b", "text": "Dados sensíveis" },
+              { "id": "q3-1-c", "text": "Dados comerciais" },
+              { "id": "q3-1-d", "text": "Dados temporários" }
+            ],
+            "correctOptionId": "q3-1-b",
+            "explanation": "A LGPD classifica dados de saúde como dados sensíveis, exigindo consentimento específico e proteção especial."
+          },
+          {
+            "id": "q3-2",
+            "text": "Qual resolução do CFM regulamenta a telemedicina no Brasil?",
+            "options": [
+              { "id": "q3-2-a", "text": "Resolução CFM nº 1.000/2000" },
+              { "id": "q3-2-b", "text": "Resolução CFM nº 2.314/2022" },
+              { "id": "q3-2-c", "text": "Resolução CFM nº 500/2010" },
+              { "id": "q3-2-d", "text": "Não existe regulamentação" }
+            ],
+            "correctOptionId": "q3-2-b",
+            "explanation": "A Resolução CFM nº 2.314/2022 estabelece as normas técnicas para prática da telemedicina."
+          }
+        ]
+      }
+    }
+  ]
+}

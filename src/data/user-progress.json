@@ -1,0 +1,64 @@
+{
+  "progress": [
+    {
+      "id": "prog-1",
+      "moduleId": "mod-1",
+      "userId": "user-2",
+      "completedContents": ["content-1-1", "content-1-2"],
+      "assessmentAttempts": [
+        {
+          "id": "attempt-1",
+          "assessmentId": "assess-1",
+          "userId": "user-2",
+          "answers": [
+            { "questionId": "q1", "selectedOptionId": "q1-b", "isCorrect": true },
+            { "questionId": "q2", "selectedOptionId": "q2-c", "isCorrect": true },
+            { "questionId": "q3", "selectedOptionId": "q3-d", "isCorrect": true }
+          ],
+          "score": 100,
+          "passed": true,
+          "startedAt": "2024-02-20T10:00:00Z",
+          "completedAt": "2024-02-20T10:12:00Z"
+        }
+      ],
+      "startedAt": "2024-02-18T09:00:00Z",
+      "completedAt": "2024-02-20T10:15:00Z",
+      "status": "completed"
+    },
+    {
+      "id": "prog-2",
+      "moduleId": "mod-2",
+      "userId": "user-2",
+      "completedContents": ["content-2-1"],
+      "assessmentAttempts": [],
+      "startedAt": "2024-02-21T14:00:00Z",
+      "completedAt": null,
+      "status": "in-progress"
+    },
+    {
+      "id": "prog-3",
+      "moduleId": "mod-1",
+      "userId": "user-3",
+      "completedContents": ["content-1-1"],
+      "assessmentAttempts": [
+        {
+          "id": "attempt-2",
+          "assessmentId": "assess-1",
+          "userId": "user-3",
+          "answers": [
+            { "questionId": "q1", "selectedOptionId": "q1-b", "isCorrect": true },
+            { "questionId": "q2", "selectedOptionId": "q2-a", "isCorrect": false },
+            { "questionId": "q3", "selectedOptionId": "q3-a", "isCorrect": false }
+          ],
+          "score": 33,
+          "passed": false,
+          "startedAt": "2024-02-22T16:00:00Z",
+          "completedAt": "2024-02-22T16:08:00Z"
+        }
+      ],
+      "startedAt": "2024-02-22T15:00:00Z",
+      "completedAt": null,
+      "status": "in-progress"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Normas e Procedimentos",
+      "slug": "normas-procedimentos",
+      "description": "Regras e procedimentos padrão para atendimento em telemedicina",
+      "icon": "📋",
+      "color": "#3B82F6"
+    },
+    {
+      "id": "cat-2",
+      "name": "Apresentação Profissional",
+      "slug": "apresentacao-profissional",
+      "description": "Vestimenta, postura e comunicação adequadas",
+      "icon": "👔",
+      "color": "#10B981"
+    },
+    {
+      "id": "cat-3",
+      "name": "Tecnologia e Plataforma",
+      "slug": "tecnologia-plataforma",
+      "description": "Uso das ferramentas tecnológicas de telemedicina",
+      "icon": "💻",
+      "color": "#8B5CF6"
+    },
+    {
+      "id": "cat-4",
+      "name": "Ética e Compliance",
+      "slug": "etica-compliance",
+      "description": "Aspectos éticos e legais da telemedicina",
+      "icon": "⚖️",
+      "color": "#F59E0B"
+    },
+    {
+      "id": "cat-5",
+      "name": "Casos Clínicos",
+      "slug": "casos-clinicos",
+      "description": "Estudos de caso e situações práticas",
+      "icon": "🏥",
+      "color": "#EF4444"
+    }
+  ]
+}

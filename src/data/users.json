@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Dr. Carlos Silva",
+      "email": "carlos.silva@ptm.com",
+      "role": "director",
+      "avatar": "/avatars/director.jpg",
+      "crm": "CRM-SP 123456",
+      "specialty": "Clínica Geral",
+      "createdAt": "2024-01-01T00:00:00Z"
+    },
+    {
+      "id": "user-2",
+      "name": "Dra. Ana Santos",
+      "email": "ana.santos@ptm.com",
+      "role": "doctor",
+      "avatar": "/avatars/doctor-1.jpg",
+      "crm": "CRM-SP 789012",
+      "specialty": "Cardiologia",
+      "createdAt": "2024-02-15T00:00:00Z"
+    },
+    {
+      "id": "user-3",
+      "name": "Dr. Pedro Costa",
+      "email": "pedro.costa@ptm.com",
+      "role": "doctor",
+      "avatar": "/avatars/doctor-2.jpg",
+      "crm": "CRM-RJ 345678",
+      "specialty": "Dermatologia",
+      "createdAt": "2024-03-10T00:00:00Z"
+    }
+  ]
+}
