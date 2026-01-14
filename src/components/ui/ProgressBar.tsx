@@ -8,6 +8,7 @@ interface ProgressBarProps {
   color?: 'blue' | 'green' | 'yellow' | 'red';
   showLabel?: boolean;
   className?: string;
+  label?: string;
 }
 
 export const ProgressBar = ({
@@ -17,8 +18,10 @@ export const ProgressBar = ({
   color = 'blue',
   showLabel = false,
   className,
+  label = 'Progresso',
 }: ProgressBarProps) => {
-  const percentage = Math.min(Math.max((value / max) * 100, 0), 100);
+  const clampedValue = Math.min(Math.max(value, 0), max);
+  const percentage = Math.round((clampedValue / max) * 100);
 
   const sizes = {
     sm: 'h-1.5',
@@ -37,11 +40,18 @@ export const ProgressBar = ({
     <div className={cn('w-full', className)}>
       {showLabel && (
         <div className="flex justify-between mb-1">
-          <span className="text-sm font-medium text-gray-700">Progresso</span>
-          <span className="text-sm font-medium text-gray-700">{Math.round(percentage)}%</span>
+          <span className="text-sm font-medium text-gray-700">{label}</span>
+          <span className="text-sm font-medium text-gray-700">{percentage}%</span>
         </div>
       )}
-      <div className={cn('w-full bg-gray-200 rounded-full overflow-hidden', sizes[size])}>
+      <div
+        role="progressbar"
+        aria-valuenow={clampedValue}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        aria-label={label}
+        className={cn('w-full bg-gray-200 rounded-full overflow-hidden', sizes[size])}
+      >
         <div
           className={cn('h-full rounded-full transition-all duration-300', colors[color])}
           style={{ width: `${percentage}%` }}

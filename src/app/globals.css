@@ -1,17 +1,17 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   /* Portal Telemedicina Brand Colors */
-  --portal-green: #00A651;
-  --portal-green-dark: #008C45;
-  --portal-green-light: #00C853;
-  --portal-navy: #0D2137;
-  --portal-navy-light: #1E3A5F;
-  --portal-gray: #4A5568;
-  --portal-gray-light: #F7FAFC;
-  
-  --background: #F7FAFC;
-  --foreground: #0D2137;
+  --portal-green: #00a651;
+  --portal-green-dark: #008c45;
+  --portal-green-light: #00c853;
+  --portal-navy: #0d2137;
+  --portal-navy-light: #1e3a5f;
+  --portal-gray: #4a5568;
+  --portal-gray-light: #f7fafc;
+
+  --background: #f7fafc;
+  --foreground: #0d2137;
 }
 
 @theme inline {
@@ -24,7 +24,10 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 /* Utilities */
@@ -37,29 +40,29 @@ body {
 
 /* Portal Brand Gradients */
 .bg-portal-gradient {
-  background: linear-gradient(135deg, #00A651 0%, #008C45 50%, #006837 100%);
+  background: linear-gradient(135deg, #00a651 0%, #008c45 50%, #006837 100%);
 }
 
 .bg-portal-hero {
-  background: linear-gradient(135deg, #0D2137 0%, #1E3A5F 50%, #2D4A6F 100%);
+  background: linear-gradient(135deg, #0d2137 0%, #1e3a5f 50%, #2d4a6f 100%);
 }
 
 .bg-portal-card {
-  background: linear-gradient(180deg, #00A651 0%, #008C45 100%);
+  background: linear-gradient(180deg, #00a651 0%, #008c45 100%);
 }
 
 /* Prose styles for content */
 .prose h1 {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #0D2137;
+  color: #0d2137;
   margin-bottom: 1rem;
 }
 
 .prose h2 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1E3A5F;
+  color: #1e3a5f;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
 }
@@ -67,13 +70,13 @@ body {
 .prose h3 {
   font-size: 1.125rem;
   font-weight: 500;
-  color: #2D4A6F;
+  color: #2d4a6f;
   margin-top: 1rem;
   margin-bottom: 0.5rem;
 }
 
 .prose p {
-  color: #4A5568;
+  color: #4a5568;
   margin: 0.75rem 0;
   line-height: 1.625;
 }
@@ -85,23 +88,23 @@ body {
 }
 
 .prose li {
-  color: #4A5568;
+  color: #4a5568;
   margin: 0.25rem 0;
 }
 
 .prose blockquote {
-  border-left: 4px solid #00A651;
+  border-left: 4px solid #00a651;
   padding-left: 1rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   margin: 1rem 0;
-  background-color: #E8F5E9;
+  background-color: #e8f5e9;
   border-radius: 0 0.25rem 0.25rem 0;
 }
 
 .prose strong {
   font-weight: 600;
-  color: #0D2137;
+  color: #0d2137;
 }
 
 .prose table {
@@ -111,15 +114,15 @@ body {
 }
 
 .prose th {
-  background-color: #E8F5E9;
-  border: 1px solid #C8E6C9;
+  background-color: #e8f5e9;
+  border: 1px solid #c8e6c9;
   padding: 0.5rem 1rem;
   text-align: left;
   font-weight: 500;
 }
 
 .prose td {
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   padding: 0.5rem 1rem;
 }
 
@@ -134,20 +137,22 @@ body {
 .btn-google:hover {
   background-color: #f8f9fa;
   border-color: #c6c6c6;
-  box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
 
 .btn-facebook {
-  background-color: #1877F2;
+  background-color: #1877f2;
   color: white;
 }
 
 .btn-facebook:hover {
-  background-color: #166FE5;
+  background-color: #166fe5;
 }
 
 .btn-linkedin {
-  background-color: #0A66C2;
+  background-color: #0a66c2;
   color: white;
 }
 

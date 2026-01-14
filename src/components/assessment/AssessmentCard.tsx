@@ -18,7 +18,6 @@ export const AssessmentCard = ({
   disabled = false,
 }: AssessmentCardProps) => {
   const hasAttempts = attempts.length > 0;
-  const lastAttempt = hasAttempts ? attempts[attempts.length - 1] : null;
   const hasPassed = attempts.some(a => a.passed);
   const remainingAttempts = assessment.maxAttempts - attempts.length;
 
@@ -33,32 +32,22 @@ export const AssessmentCard = ({
               <p className="text-blue-100 text-sm">{assessment.description}</p>
             </div>
           </div>
-          {hasPassed && (
-            <Badge className="bg-green-500 text-white">
-              ✓ Aprovado
-            </Badge>
-          )}
+          {hasPassed && <Badge className="bg-green-500 text-white">✓ Aprovado</Badge>}
         </div>
       </div>
 
       <CardContent className="p-6">
         <div className="grid grid-cols-3 gap-4 mb-6">
           <div className="text-center p-3 bg-gray-50 rounded-lg">
-            <div className="text-2xl font-bold text-gray-900">
-              {assessment.questions.length}
-            </div>
+            <div className="text-2xl font-bold text-gray-900">{assessment.questions.length}</div>
             <div className="text-sm text-gray-500">Questões</div>
           </div>
           <div className="text-center p-3 bg-gray-50 rounded-lg">
-            <div className="text-2xl font-bold text-gray-900">
-              {assessment.passingScore}%
-            </div>
+            <div className="text-2xl font-bold text-gray-900">{assessment.passingScore}%</div>
             <div className="text-sm text-gray-500">Nota mínima</div>
           </div>
           <div className="text-center p-3 bg-gray-50 rounded-lg">
-            <div className="text-2xl font-bold text-gray-900">
-              {assessment.timeLimit || '∞'}
-            </div>
+            <div className="text-2xl font-bold text-gray-900">{assessment.timeLimit || '∞'}</div>
             <div className="text-sm text-gray-500">
               {assessment.timeLimit ? 'Minutos' : 'Sem limite'}
             </div>

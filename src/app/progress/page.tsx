@@ -24,7 +24,7 @@ export default function ProgressPage() {
   useEffect(() => {
     const loadData = async () => {
       if (!user?.id) return;
-      
+
       setIsLoading(true);
       const [progressRes, statsRes, modulesRes] = await Promise.all([
         getUserProgress(user.id),
@@ -35,7 +35,7 @@ export default function ProgressPage() {
       if (progressRes.success) setProgress(progressRes.data || []);
       if (statsRes.success && statsRes.data) setStats(statsRes.data);
       if (modulesRes.success) setModules(modulesRes.data || []);
-      
+
       setIsLoading(false);
     };
 
@@ -52,12 +52,8 @@ export default function ProgressPage() {
         <Card>
           <CardContent className="p-12 text-center">
             <span className="text-4xl mb-4 block">🔒</span>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">
-              Acesso Restrito
-            </h3>
-            <p className="text-gray-500">
-              Faça login para ver seu progresso.
-            </p>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">Acesso Restrito</h3>
+            <p className="text-gray-500">Faça login para ver seu progresso.</p>
           </CardContent>
         </Card>
       </div>
@@ -97,7 +93,7 @@ export default function ProgressPage() {
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-3xl font-bold text-[#4A9BD9]">{stats.completedModules}</div>
+            <div className="text-3xl font-bold text-[#00A651]">{stats.completedModules}</div>
             <div className="text-sm text-gray-500">Concluídos</div>
           </CardContent>
         </Card>
@@ -109,7 +105,7 @@ export default function ProgressPage() {
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <div className="text-3xl font-bold text-[#4A9BD9]">{stats.averageScore}%</div>
+            <div className="text-3xl font-bold text-[#00A651]">{stats.averageScore}%</div>
             <div className="text-sm text-gray-500">Média de Notas</div>
           </CardContent>
         </Card>
@@ -135,10 +131,11 @@ export default function ProgressPage() {
               />
             </div>
             <div className="text-right">
-              <span className="text-2xl font-bold text-[#4A9BD9]">
-                {stats.totalModules > 0 
-                  ? Math.round((stats.completedModules / stats.totalModules) * 100) 
-                  : 0}%
+              <span className="text-2xl font-bold text-[#00A651]">
+                {stats.totalModules > 0
+                  ? Math.round((stats.completedModules / stats.totalModules) * 100)
+                  : 0}
+                %
               </span>
               <p className="text-sm text-gray-500">completo</p>
             </div>
@@ -152,7 +149,7 @@ export default function ProgressPage() {
           <div className="px-6 py-4 border-b border-gray-100">
             <h2 className="font-semibold text-gray-900">Histórico de Treinamentos</h2>
           </div>
-          
+
           {progress.length === 0 ? (
             <div className="p-12 text-center">
               <span className="text-4xl mb-4 block">📚</span>
@@ -162,36 +159,35 @@ export default function ProgressPage() {
               <p className="text-gray-500 mb-4">
                 Comece um treinamento para ver seu progresso aqui.
               </p>
-              <Link 
-                href="/training"
-                className="text-blue-600 hover:underline"
-              >
+              <Link href="/training" className="text-blue-600 hover:underline">
                 Ver treinamentos disponíveis →
               </Link>
             </div>
           ) : (
             <div className="divide-y divide-gray-100">
               {progress.map(p => {
-                const module = getModuleById(p.moduleId);
-                if (!module) return null;
-                
+                const trainingModule = getModuleById(p.moduleId);
+                if (!trainingModule) return null;
+
                 const completionPercent = Math.round(
-                  (p.completedContents.length / module.contents.length) * 100
+                  (p.completedContents.length / trainingModule.contents.length) * 100
                 );
 
                 return (
                   <Link
                     key={p.id}
-                    href={`/training/${module.id}`}
+                    href={`/training/${trainingModule.id}`}
                     className="block p-4 hover:bg-gray-50 transition-colors"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-medium text-gray-900">{module.title}</h3>
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(p.status)}`}>
+                      <h3 className="font-medium text-gray-900">{trainingModule.title}</h3>
+                      <span
+                        className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(p.status)}`}
+                      >
                         {getStatusText(p.status)}
                       </span>
                     </div>
-                    
+
                     <div className="flex items-center gap-4 mb-2">
                       <div className="flex-1">
                         <ProgressBar value={completionPercent} size="sm" />
@@ -201,7 +197,7 @@ export default function ProgressPage() {
 
                     <div className="flex items-center justify-between text-xs text-gray-500">
                       <span>
-                        {p.completedContents.length} de {module.contents.length} conteúdos
+                        {p.completedContents.length} de {trainingModule.contents.length} conteúdos
                       </span>
                       {p.assessmentAttempts.length > 0 && (
                         <span>

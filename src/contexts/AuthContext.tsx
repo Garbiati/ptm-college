@@ -27,25 +27,30 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Carrega usuário do localStorage ao iniciar
-  useEffect(() => {
-    const storedUser = localStorage.getItem('ptm-user');
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem('ptm-user');
+  const [user, setUser] = useState<User | null>(() => {
+    // Inicializar do localStorage de forma síncrona
+    if (typeof window !== 'undefined') {
+      const storedUser = localStorage.getItem('ptm-user');
+      if (storedUser) {
+        try {
+          return JSON.parse(storedUser);
+        } catch {
+          localStorage.removeItem('ptm-user');
+        }
       }
     }
-    setIsLoading(false);
+    return null;
+  });
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Marca carregamento como completo após hidratação
+  useEffect(() => {
+    // Effect vazio para garantir hidratação
   }, []);
 
   const login = async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);
-    
+
     // Verifica credenciais mock
     const validCredential = MOCK_CREDENTIALS.find(
       c => c.email === email && c.password === password
@@ -58,7 +63,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
     // Busca dados do usuário
     const response = await getUserByEmail(email);
-    
+
     if (response.success && response.data) {
       setUser(response.data);
       localStorage.setItem('ptm-user', JSON.stringify(response.data));
@@ -82,7 +87,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       MOCK_CREDENTIALS[1].email,
       MOCK_CREDENTIALS[2].email,
     ];
-    
+
     const email = allUsers.find(e => e.includes(userId.split('-')[1] || ''));
     if (email) {
       const response = await getUserByEmail(email);
@@ -101,7 +106,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         isAuthenticated: !!user,
         login,
         logout,
-        switchUser
+        switchUser,
       }}
     >
       {children}

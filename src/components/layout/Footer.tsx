@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export const Footer = () => {
   return (
@@ -8,17 +9,17 @@ export const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <Image 
-                src="/logo-white.png" 
-                alt="Portal Telemedicina" 
-                width={180} 
+              <Image
+                src="/logo-white.png"
+                alt="Portal Telemedicina"
+                width={180}
                 height={50}
                 className="h-12 w-auto"
               />
             </div>
             <p className="text-sm leading-relaxed">
-              Plataforma de treinamento para conduta médica em teleconsulta.
-              Capacitando profissionais para atendimentos de excelência em telemedicina.
+              Plataforma de treinamento para conduta médica em teleconsulta. Capacitando
+              profissionais para atendimentos de excelência em telemedicina.
             </p>
           </div>
 
@@ -26,9 +27,21 @@ export const Footer = () => {
           <div>
             <h3 className="text-white font-semibold mb-4">Plataforma</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="/training" className="hover:text-[#4A9BD9] transition-colors">Treinamentos</a></li>
-              <li><a href="/about" className="hover:text-[#4A9BD9] transition-colors">Sobre</a></li>
-              <li><a href="/support" className="hover:text-[#4A9BD9] transition-colors">Suporte</a></li>
+              <li>
+                <Link href="/training" className="hover:text-[#4A9BD9] transition-colors">
+                  Treinamentos
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="hover:text-[#4A9BD9] transition-colors">
+                  Sobre
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="hover:text-[#4A9BD9] transition-colors">
+                  Suporte
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -43,8 +56,13 @@ export const Footer = () => {
                 <span className="text-[#4A9BD9]">📞</span> (11) 3136-0830
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-[#4A9BD9]">🌐</span> 
-                <a href="https://portaltelemedicina.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-[#4A9BD9] transition-colors">
+                <span className="text-[#4A9BD9]">🌐</span>
+                <a
+                  href="https://portaltelemedicina.com.br"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#4A9BD9] transition-colors"
+                >
                   portaltelemedicina.com.br
                 </a>
               </li>

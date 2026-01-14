@@ -11,7 +11,8 @@ export const Card = ({ children, hover = false, className, ...props }: CardProps
     <div
       className={cn(
         'bg-white rounded-xl border border-gray-200 shadow-sm',
-        hover && 'hover:shadow-lg hover:border-[#4A9BD9]/30 transition-all duration-300 cursor-pointer',
+        hover &&
+          'hover:shadow-lg hover:border-[#4A9BD9]/30 transition-all duration-300 cursor-pointer',
         className
       )}
       {...props}
@@ -75,7 +76,10 @@ interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export const CardFooter = ({ children, className, ...props }: CardFooterProps) => {
   return (
-    <div className={cn('px-6 py-4 bg-gray-50 rounded-b-xl border-t border-gray-100', className)} {...props}>
+    <div
+      className={cn('px-6 py-4 bg-gray-50 rounded-b-xl border-t border-gray-100', className)}
+      {...props}
+    >
       {children}
     </div>
   );

@@ -57,13 +57,19 @@ export async function getPublishedModules(): Promise<ApiResponse<TrainingModule[
 
 export async function getModuleById(id: string): Promise<ApiResponse<TrainingModule | null>> {
   await delay(200);
-  const module = modulesData.modules.find(m => m.id === id) as unknown as TrainingModule | undefined;
-  return { success: true, data: module || null };
+  const trainingModule = modulesData.modules.find(m => m.id === id) as unknown as
+    | TrainingModule
+    | undefined;
+  return { success: true, data: trainingModule || null };
 }
 
-export async function getModulesByCategory(categoryId: string): Promise<ApiResponse<TrainingModule[]>> {
+export async function getModulesByCategory(
+  categoryId: string
+): Promise<ApiResponse<TrainingModule[]>> {
   await delay(250);
-  const modules = modulesData.modules.filter(m => m.categoryId === categoryId) as unknown as TrainingModule[];
+  const modules = modulesData.modules.filter(
+    m => m.categoryId === categoryId
+  ) as unknown as TrainingModule[];
   return { success: true, data: modules };
 }
 
@@ -72,12 +78,14 @@ export async function getModulesByCategory(categoryId: string): Promise<ApiRespo
 // ============================================
 export async function getUserProgress(userId: string): Promise<ApiResponse<UserProgress[]>> {
   await delay(200);
-  const progress = progressData.progress.filter(p => p.userId === userId) as unknown as UserProgress[];
+  const progress = progressData.progress.filter(
+    p => p.userId === userId
+  ) as unknown as UserProgress[];
   return { success: true, data: progress };
 }
 
 export async function getModuleProgress(
-  userId: string, 
+  userId: string,
   moduleId: string
 ): Promise<ApiResponse<UserProgress | null>> {
   await delay(150);
@@ -90,28 +98,31 @@ export async function getModuleProgress(
 // ============================================
 // Estatísticas do Dashboard
 // ============================================
-export async function getDashboardStats(userId: string): Promise<ApiResponse<{
-  totalModules: number;
-  completedModules: number;
-  inProgressModules: number;
-  averageScore: number;
-  totalTrainingHours: number;
-}>> {
+export async function getDashboardStats(userId: string): Promise<
+  ApiResponse<{
+    totalModules: number;
+    completedModules: number;
+    inProgressModules: number;
+    averageScore: number;
+    totalTrainingHours: number;
+  }>
+> {
   await delay(300);
-  
+
   const allModules = modulesData.modules.filter(m => m.isPublished);
   const userProgressList = progressData.progress.filter(p => p.userId === userId);
-  
+
   const completed = userProgressList.filter(p => p.status === 'completed').length;
   const inProgress = userProgressList.filter(p => p.status === 'in-progress').length;
-  
+
   // Calcula média de notas
   const allAttempts = userProgressList.flatMap(p => p.assessmentAttempts);
   const passedAttempts = allAttempts.filter(a => a.passed);
-  const averageScore = passedAttempts.length > 0
-    ? passedAttempts.reduce((sum, a) => sum + a.score, 0) / passedAttempts.length
-    : 0;
-  
+  const averageScore =
+    passedAttempts.length > 0
+      ? passedAttempts.reduce((sum, a) => sum + a.score, 0) / passedAttempts.length
+      : 0;
+
   // Calcula horas de treinamento
   const completedModuleIds = userProgressList
     .filter(p => p.status === 'completed')
@@ -119,7 +130,7 @@ export async function getDashboardStats(userId: string): Promise<ApiResponse<{
   const totalMinutes = allModules
     .filter(m => completedModuleIds.includes(m.id))
     .reduce((sum, m) => sum + m.estimatedDuration, 0);
-  
+
   return {
     success: true,
     data: {
@@ -127,7 +138,7 @@ export async function getDashboardStats(userId: string): Promise<ApiResponse<{
       completedModules: completed,
       inProgressModules: inProgress,
       averageScore: Math.round(averageScore),
-      totalTrainingHours: Math.round(totalMinutes / 60 * 10) / 10
-    }
+      totalTrainingHours: Math.round((totalMinutes / 60) * 10) / 10,
+    },
   };
 }

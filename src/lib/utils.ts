@@ -17,7 +17,7 @@ export function formatDate(date: string | Date): string {
   return d.toLocaleDateString('pt-BR', {
     day: '2-digit',
     month: 'long',
-    year: 'numeric'
+    year: 'numeric',
   });
 }
 
@@ -59,12 +59,14 @@ export function truncateText(text: string, maxLength: number): string {
 /**
  * Retorna cor de status baseada no estado
  */
-export function getStatusColor(status: 'not-started' | 'in-progress' | 'completed' | 'failed'): string {
+export function getStatusColor(
+  status: 'not-started' | 'in-progress' | 'completed' | 'failed'
+): string {
   const colors = {
     'not-started': 'text-gray-500 bg-gray-100',
     'in-progress': 'text-blue-700 bg-blue-100',
-    'completed': 'text-green-700 bg-green-100',
-    'failed': 'text-red-700 bg-red-100'
+    completed: 'text-green-700 bg-green-100',
+    failed: 'text-red-700 bg-red-100',
   };
   return colors[status] || colors['not-started'];
 }
@@ -72,12 +74,14 @@ export function getStatusColor(status: 'not-started' | 'in-progress' | 'complete
 /**
  * Retorna texto de status em português
  */
-export function getStatusText(status: 'not-started' | 'in-progress' | 'completed' | 'failed'): string {
+export function getStatusText(
+  status: 'not-started' | 'in-progress' | 'completed' | 'failed'
+): string {
   const texts = {
     'not-started': 'Não iniciado',
     'in-progress': 'Em andamento',
-    'completed': 'Concluído',
-    'failed': 'Reprovado'
+    completed: 'Concluído',
+    failed: 'Reprovado',
   };
   return texts[status] || texts['not-started'];
 }

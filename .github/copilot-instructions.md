@@ -1,14 +1,43 @@
-# PTM College - Plataforma de Treinamento Médico
+# Portal Treinamentos - Plataforma de Treinamento Médico
 
 ## Visão Geral do Projeto
 Plataforma educacional para treinamento de médicos que atuam em telemedicina. O sistema permite que médicos diretores gerenciem conteúdos de treinamento e que médicos realizem cursos com avaliações.
 
+**Repositório**: https://github.com/Garbiati/ptm-college
+**Deploy**: https://ptm-college.vercel.app
+
 ## Stack Tecnológica
 - **Framework**: Next.js 14 com App Router
-- **Linguagem**: TypeScript
-- **Estilização**: Tailwind CSS
+- **Linguagem**: TypeScript (strict mode)
+- **Estilização**: Tailwind CSS (mobile-first)
 - **Estado**: React Hooks + Context API
-- **Backend**: Mock data (JSON) - preparado para integração futura
+- **Testes**: Jest + Testing Library
+- **Linting**: ESLint + Prettier
+- **Pre-commit**: Husky + lint-staged
+- **Deploy**: Vercel
+
+## 🎯 Princípios de Desenvolvimento (OBRIGATÓRIO)
+
+### Boas Práticas - Seguir SEMPRE:
+1. **DRY**: Não repetir código. Use constantes em `/lib/constants.ts`
+2. **KISS**: Soluções simples. Evite over-engineering
+3. **SOLID**: Responsabilidade única por componente/função
+4. **Clean Code**: Nomes descritivos, funções pequenas
+5. **Mobile-First**: Sempre desenvolver pensando em mobile primeiro
+6. **Testes**: Criar testes para regras de negócio importantes
+
+### Checklist OBRIGATÓRIO antes de entregar:
+```bash
+npm run lint         # Sem erros de lint
+npm run format:check # Código formatado
+npm run test         # Testes passando
+npm run build        # Build sem erros
+```
+
+Ou use o comando completo:
+```bash
+npm run validate     # Executa todos acima
+```
 
 ## Estrutura do Projeto
 ```
@@ -20,22 +49,27 @@ src/
 │   ├── admin/             # Área do diretor
 │   └── layout.tsx         # Layout principal
 ├── components/            # Componentes React
-│   ├── ui/               # Componentes base (Button, Card, Input, Badge, ProgressBar)
-│   ├── training/         # Componentes de treinamento (TrainingCard, ContentViewer, ContentSidebar)
-│   ├── assessment/       # Componentes de avaliação (QuizPlayer, AssessmentCard)
-│   └── layout/           # Header e Footer
+│   ├── ui/               # Componentes base reutilizáveis
+│   │   ├── Button.tsx    # + Button.test.tsx
+│   │   ├── Card.tsx      # + Card.test.tsx
+│   │   ├── Container.tsx # Layout responsivo
+│   │   ├── Grid.tsx      # Grid responsivo
+│   │   ├── Section.tsx   # Seções padronizadas
+│   │   ├── Skeleton.tsx  # Loading states
+│   │   ├── EmptyState.tsx # Estados vazios
+│   │   └── index.ts      # Re-exports
+│   ├── training/         # Componentes de treinamento
+│   ├── assessment/       # Componentes de avaliação
+│   └── layout/           # Header (com menu mobile) e Footer
 ├── contexts/             # React Context (AuthContext)
-├── hooks/                 # Custom React Hooks
-├── lib/                   # Utilitários e API mock
-│   ├── api.ts            # Funções de acesso a dados
-│   └── utils.ts          # Funções utilitárias
-├── types/                 # TypeScript types/interfaces
-│   └── index.ts          # Todos os tipos do projeto
-└── data/                  # Mock data (JSON)
-    ├── users.json        # Usuários (diretor e médicos)
-    ├── categories.json   # Categorias de treinamento
-    ├── training-modules.json # Módulos com conteúdos e avaliações
-    └── user-progress.json    # Progresso dos usuários
+├── hooks/                # Custom React Hooks
+├── lib/
+│   ├── api.ts           # Funções de acesso a dados
+│   ├── constants.ts     # CORES, BREAKPOINTS, CONFIGS (usar sempre!)
+│   └── utils.ts         # Funções utilitárias + utils.test.ts
+├── types/
+│   └── index.ts         # Todos os tipos centralizados
+└── data/                 # Mock data (JSON)
 ```
 
 ## Credenciais de Demo (POC)
@@ -186,6 +220,9 @@ npm run lint     # Verificar código
 - [x] Sistema de avaliação (Quiz)
 - [x] Dashboard de progresso
 - [x] Área administrativa (Diretor)
+- [x] Testes unitários com Jest
+- [x] Pre-commit hooks com Husky
+- [x] Responsividade mobile-first
 - [ ] Persistência de dados (localStorage)
 - [ ] Upload de arquivos (PDFs, imagens)
 - [ ] Relatórios de desempenho

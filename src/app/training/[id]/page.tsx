@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, use } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { ContentViewer, ContentSidebar } from '@/components/training';
@@ -17,9 +16,8 @@ interface TrainingDetailPageProps {
 
 export default function TrainingDetailPage({ params }: TrainingDetailPageProps) {
   const { id } = use(params);
-  const router = useRouter();
   const { user, isAuthenticated } = useAuth();
-  
+
   const [module, setModule] = useState<TrainingModule | null>(null);
   const [progress, setProgress] = useState<UserProgress | null>(null);
   const [currentContentId, setCurrentContentId] = useState<string | null>(null);
@@ -30,7 +28,7 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
   useEffect(() => {
     const loadData = async () => {
       setIsLoading(true);
-      
+
       const moduleRes = await getModuleById(id);
       if (moduleRes.success && moduleRes.data) {
         setModule(moduleRes.data);
@@ -60,15 +58,17 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
   };
 
   const handleAssessmentComplete = (answers: UserAnswer[], score: number, passed: boolean) => {
-    console.log('Assessment completed:', { answers, score, passed });
-    // Em produção, salvaríamos no backend
+    // TODO: Salvar no backend quando disponível
+    void answers;
+    void score;
+    void passed;
   };
 
   const currentContent = module?.contents.find(c => c.id === currentContentId);
-  const progressPercent = module 
+  const progressPercent = module
     ? calculateProgress(completedContentIds.length, module.contents.length)
     : 0;
-  const allContentCompleted = module 
+  const allContentCompleted = module
     ? completedContentIds.length === module.contents.length
     : false;
 
@@ -93,9 +93,7 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
         <Card>
           <CardContent className="p-12 text-center">
             <span className="text-4xl mb-4 block">🔍</span>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">
-              Módulo não encontrado
-            </h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">Módulo não encontrado</h3>
             <p className="text-gray-500 mb-4">
               O módulo que você está procurando não existe ou foi removido.
             </p>
@@ -139,7 +137,7 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">{module.title}</h1>
         <p className="text-gray-600 mb-4">{module.description}</p>
-        
+
         <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
           <span>⏱️ {formatDuration(module.estimatedDuration)}</span>
           <span>📚 {module.contents.length} conteúdos</span>

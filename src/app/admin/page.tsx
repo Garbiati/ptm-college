@@ -25,10 +25,7 @@ export default function AdminPage() {
 
     const loadData = async () => {
       setIsLoading(true);
-      const [modulesRes, categoriesRes] = await Promise.all([
-        getModules(),
-        getCategories(),
-      ]);
+      const [modulesRes, categoriesRes] = await Promise.all([getModules(), getCategories()]);
       if (modulesRes.success) setModules(modulesRes.data || []);
       if (categoriesRes.success) setCategories(categoriesRes.data || []);
       setIsLoading(false);
@@ -69,9 +66,7 @@ export default function AdminPage() {
           <p className="text-gray-600">Crie e organize módulos de treinamento</p>
         </div>
         <Link href="/admin/modules/new">
-          <Button>
-            + Novo Módulo
-          </Button>
+          <Button>+ Novo Módulo</Button>
         </Link>
       </div>
 
@@ -112,7 +107,9 @@ export default function AdminPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle>Categorias</CardTitle>
-            <Button variant="outline" size="sm">+ Nova Categoria</Button>
+            <Button variant="outline" size="sm">
+              + Nova Categoria
+            </Button>
           </div>
         </CardHeader>
         <CardContent>
@@ -140,10 +137,7 @@ export default function AdminPage() {
             {modules.map(module => {
               const category = getCategoryById(module.categoryId);
               return (
-                <div
-                  key={module.id}
-                  className="p-4 hover:bg-gray-50 transition-colors"
-                >
+                <div key={module.id} className="p-4 hover:bg-gray-50 transition-colors">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
@@ -181,7 +175,11 @@ export default function AdminPage() {
                           ✏️ Editar
                         </Button>
                       </Link>
-                      <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700 hover:bg-red-50">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      >
                         🗑️
                       </Button>
                     </div>

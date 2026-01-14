@@ -35,10 +35,14 @@ export const TrainingCard = ({ module, progress, showProgress = true }: Training
 
   // Mapeamento de thumbnails por módulo
   const getThumbnail = () => {
+    // Primeiro tenta usar o thumbnail do módulo, senão usa fallback
+    if (module.thumbnail) {
+      return module.thumbnail;
+    }
     const thumbnails: Record<string, string> = {
       'mod-1': '/thumbnails/vestimenta.jpg',
       'mod-2': '/thumbnails/ambiente.jpg',
-      'mod-3': '/thumbnails/comunicacao.jpg',
+      'mod-3': '/thumbnails/etica.jpg',
     };
     return thumbnails[module.id] || null;
   };
@@ -65,7 +69,7 @@ export const TrainingCard = ({ module, progress, showProgress = true }: Training
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
         </div>
-        
+
         <CardContent className="flex-1 flex flex-col">
           <div className="flex items-start justify-between mb-2">
             <span className="text-xs font-medium text-[#4A9BD9] uppercase tracking-wide">
@@ -73,29 +77,27 @@ export const TrainingCard = ({ module, progress, showProgress = true }: Training
             </span>
             {showProgress && getStatusBadge()}
           </div>
-          
-          <h3 className="text-lg font-semibold text-[#0D2137] mb-2 line-clamp-2">
-            {module.title}
-          </h3>
-          
-          <p className="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">
-            {module.description}
-          </p>
-          
+
+          <h3 className="text-lg font-semibold text-[#0D2137] mb-2 line-clamp-2">{module.title}</h3>
+
+          <p className="text-sm text-gray-600 mb-4 line-clamp-2 flex-1">{module.description}</p>
+
           {showProgress && (
             <div className="mt-auto">
               <div className="flex justify-between text-xs text-gray-500 mb-1">
-                <span>{completedContents} de {totalContents} conteúdos</span>
+                <span>
+                  {completedContents} de {totalContents} conteúdos
+                </span>
                 <span>{progressPercent}%</span>
               </div>
-              <ProgressBar 
-                value={progressPercent} 
-                size="sm" 
+              <ProgressBar
+                value={progressPercent}
+                size="sm"
                 color={progress?.status === 'completed' ? 'green' : 'blue'}
               />
             </div>
           )}
-          
+
           {module.assessment && (
             <div className="mt-3 pt-3 border-t border-gray-100 flex items-center text-sm text-[#0D2137]/70">
               <span className="mr-1">📝</span>

@@ -1,8 +1,15 @@
-# PTM College - Plataforma de Treinamento Médico
+# Portal Treinamentos - Plataforma de Treinamento Médico
+
+[![Deploy](https://img.shields.io/badge/Deploy-Vercel-black)](https://ptm-college.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://typescriptlang.org)
+[![Tailwind](https://img.shields.io/badge/Tailwind-4-38bdf8)](https://tailwindcss.com)
 
 ## 🏥 Sobre o Projeto
 
-PTM College é uma plataforma educacional para treinamento de médicos que atuam em telemedicina. O sistema permite que médicos diretores gerenciem conteúdos de treinamento e que médicos realizem cursos com avaliações.
+Portal Treinamentos é uma plataforma educacional para treinamento de médicos que atuam em telemedicina. O sistema permite que médicos diretores gerenciem conteúdos de treinamento e que médicos realizem cursos com avaliações.
+
+🔗 **Demo ao vivo**: [ptm-college.vercel.app](https://ptm-college.vercel.app)
 
 ## ✨ Funcionalidades
 
@@ -48,10 +55,13 @@ Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 ## 🛠️ Stack Tecnológica
 
 - **Framework**: Next.js 14 (App Router)
-- **Linguagem**: TypeScript
-- **Estilização**: Tailwind CSS
+- **Linguagem**: TypeScript (strict mode)
+- **Estilização**: Tailwind CSS (mobile-first)
 - **Estado**: React Context API
-- **Backend**: Mock data (JSON)
+- **Testes**: Jest + Testing Library
+- **Linting**: ESLint + Prettier
+- **Pre-commit**: Husky + lint-staged
+- **Deploy**: Vercel
 
 ## 📁 Estrutura do Projeto
 
@@ -76,10 +86,17 @@ src/
 ## 📝 Scripts Disponíveis
 
 ```bash
-npm run dev      # Inicia o servidor de desenvolvimento
-npm run build    # Gera build de produção
-npm run start    # Inicia o servidor de produção
-npm run lint     # Verifica problemas no código
+npm run dev          # Inicia o servidor de desenvolvimento
+npm run build        # Gera build de produção
+npm run start        # Inicia o servidor de produção
+npm run lint         # Verifica problemas no código
+npm run lint:fix     # Corrige problemas automaticamente
+npm run format       # Formata código com Prettier
+npm run format:check # Verifica formatação
+npm run test         # Executa testes
+npm run test:watch   # Testes em modo watch
+npm run test:coverage # Testes com coverage
+npm run validate     # Lint + Format + Test + Build
 ```
 
 ## 🎯 Roadmap
@@ -91,14 +108,39 @@ npm run lint     # Verifica problemas no código
 - [x] Sistema de avaliação (Quiz)
 - [x] Dashboard de progresso
 - [x] Área administrativa
+- [x] Testes unitários com Jest
+- [x] Pre-commit hooks com Husky
+- [x] Responsividade mobile-first
 - [ ] Persistência de dados (localStorage)
 - [ ] Upload de arquivos
 - [ ] Relatórios de desempenho
 - [ ] Integração com backend real
 
+## 🧪 Qualidade de Código
+
+Este projeto segue boas práticas de desenvolvimento:
+
+- **DRY**: Constantes centralizadas em `/src/lib/constants.ts`
+- **KISS**: Soluções simples e legíveis
+- **SOLID**: Componentes com responsabilidade única
+- **Clean Code**: Nomes descritivos, funções pequenas
+- **Mobile-First**: Responsividade pensada para mobile
+- **Testes**: Cobertura para regras de negócio
+
+### Antes de cada commit
+O Husky executa automaticamente:
+1. ESLint para verificar código
+2. Prettier para formatação
+
+### Antes de cada push
+1. Testes são executados
+2. Build é validado
+
 ## 🤝 Contribuindo
 
-Para contribuir, siga as convenções definidas em `.github/copilot-instructions.md`
+Consulte o [CONTRIBUTING.md](CONTRIBUTING.md) para diretrizes detalhadas.
+
+Para contribuições rápidas, siga as convenções em `.github/copilot-instructions.md`
 
 ## 📄 Licença
 

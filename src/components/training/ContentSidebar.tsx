@@ -46,9 +46,7 @@ export const ContentSidebar = ({
               onClick={() => onSelectContent(content.id)}
               className={cn(
                 'w-full flex items-center gap-3 px-3 py-3 rounded-lg text-left transition-colors',
-                isCurrent
-                  ? 'bg-blue-50 border border-blue-200'
-                  : 'hover:bg-gray-50'
+                isCurrent ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
               )}
             >
               {/* Indicador de status */}
@@ -58,8 +56,8 @@ export const ContentSidebar = ({
                   isCompleted
                     ? 'bg-green-100 text-green-700'
                     : isCurrent
-                    ? 'bg-blue-100 text-blue-700'
-                    : 'bg-gray-100 text-gray-500'
+                      ? 'bg-blue-100 text-blue-700'
+                      : 'bg-gray-100 text-gray-500'
                 )}
               >
                 {isCompleted ? '✓' : index + 1}

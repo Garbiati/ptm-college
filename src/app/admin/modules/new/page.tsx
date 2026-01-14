@@ -10,7 +10,7 @@ import { generateId } from '@/lib/utils';
 export default function NewModulePage() {
   const { user, isAuthenticated } = useAuth();
   const router = useRouter();
-  
+
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -44,9 +44,10 @@ export default function NewModulePage() {
       createdBy: user?.id,
     };
 
-    console.log('Novo módulo criado:', newModule);
-    
-    // Em produção, salvaríamos no backend
+    // TODO: Salvar no backend quando disponível
+    // Por enquanto, apenas redireciona
+    void newModule; // Evitar erro de variável não utilizada
+
     router.push('/admin');
   };
 
@@ -75,31 +76,27 @@ export default function NewModulePage() {
               label="Título do Módulo"
               placeholder="Ex: Código de Vestimenta para Telemedicina"
               value={formData.title}
-              onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
+              onChange={e => setFormData(prev => ({ ...prev, title: e.target.value }))}
               required
             />
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Descrição
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
               <textarea
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]"
                 placeholder="Descreva o conteúdo e objetivos deste módulo..."
                 value={formData.description}
-                onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+                onChange={e => setFormData(prev => ({ ...prev, description: e.target.value }))}
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Categoria
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Categoria</label>
               <select
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 value={formData.category}
-                onChange={(e) => setFormData(prev => ({ ...prev, category: e.target.value }))}
+                onChange={e => setFormData(prev => ({ ...prev, category: e.target.value }))}
               >
                 <option value="cat-1">📋 Normas e Procedimentos</option>
                 <option value="cat-2">👔 Apresentação Profissional</option>
@@ -115,7 +112,9 @@ export default function NewModulePage() {
               min="5"
               max="180"
               value={formData.estimatedDuration}
-              onChange={(e) => setFormData(prev => ({ ...prev, estimatedDuration: parseInt(e.target.value) }))}
+              onChange={e =>
+                setFormData(prev => ({ ...prev, estimatedDuration: parseInt(e.target.value) }))
+              }
               required
             />
 
@@ -141,8 +140,8 @@ export default function NewModulePage() {
             <div className="text-sm text-gray-600">
               <p className="font-medium text-gray-900 mb-1">Próximos passos</p>
               <p>
-                Após criar o módulo, você poderá adicionar conteúdos (textos, PDFs, imagens)
-                e configurar a avaliação com questões de múltipla escolha.
+                Após criar o módulo, você poderá adicionar conteúdos (textos, PDFs, imagens) e
+                configurar a avaliação com questões de múltipla escolha.
               </p>
             </div>
           </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { TrainingModule, Content } from '@/types';
+import { Content } from '@/types';
 import { cn } from '@/lib/utils';
 
 interface ContentViewerProps {
@@ -26,20 +26,32 @@ export const ContentViewer = ({ content, onComplete, isCompleted }: ContentViewe
         return (
           <div className="prose prose-blue max-w-none">
             {/* Renderiza markdown como HTML simples para o POC */}
-            <div 
+            <div
               className="whitespace-pre-wrap"
-              dangerouslySetInnerHTML={{ 
+              dangerouslySetInnerHTML={{
                 __html: content.data
-                  .replace(/^# (.*$)/gm, '<h1 class="text-2xl font-bold text-gray-900 mb-4">$1</h1>')
-                  .replace(/^## (.*$)/gm, '<h2 class="text-xl font-semibold text-gray-800 mt-6 mb-3">$1</h2>')
-                  .replace(/^### (.*$)/gm, '<h3 class="text-lg font-medium text-gray-700 mt-4 mb-2">$1</h3>')
+                  .replace(
+                    /^# (.*$)/gm,
+                    '<h1 class="text-2xl font-bold text-gray-900 mb-4">$1</h1>'
+                  )
+                  .replace(
+                    /^## (.*$)/gm,
+                    '<h2 class="text-xl font-semibold text-gray-800 mt-6 mb-3">$1</h2>'
+                  )
+                  .replace(
+                    /^### (.*$)/gm,
+                    '<h3 class="text-lg font-medium text-gray-700 mt-4 mb-2">$1</h3>'
+                  )
                   .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                   .replace(/^- (.*$)/gm, '<li class="ml-4">$1</li>')
-                  .replace(/^> (.*$)/gm, '<blockquote class="border-l-4 border-blue-500 pl-4 py-2 my-4 bg-blue-50 rounded-r">$1</blockquote>')
+                  .replace(
+                    /^> (.*$)/gm,
+                    '<blockquote class="border-l-4 border-blue-500 pl-4 py-2 my-4 bg-blue-50 rounded-r">$1</blockquote>'
+                  )
                   .replace(/\n\n/g, '</p><p class="my-3">')
                   .replace(/✅/g, '<span class="text-green-600">✅</span>')
                   .replace(/❌/g, '<span class="text-red-600">❌</span>')
-                  .replace(/⚠️/g, '<span class="text-yellow-600">⚠️</span>')
+                  .replace(/⚠️/g, '<span class="text-yellow-600">⚠️</span>'),
               }}
             />
           </div>
@@ -50,9 +62,9 @@ export const ContentViewer = ({ content, onComplete, isCompleted }: ContentViewe
           <div className="bg-gray-100 rounded-lg p-8 text-center">
             <span className="text-6xl mb-4 block">📑</span>
             <p className="text-gray-600 mb-4">Visualizador de PDF</p>
-            <a 
-              href={content.data} 
-              target="_blank" 
+            <a
+              href={content.data}
+              target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
@@ -67,9 +79,7 @@ export const ContentViewer = ({ content, onComplete, isCompleted }: ContentViewe
             <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
               <span className="text-6xl">🖼️</span>
             </div>
-            <p className="text-center text-gray-500 mt-2 text-sm">
-              Imagem: {content.title}
-            </p>
+            <p className="text-center text-gray-500 mt-2 text-sm">Imagem: {content.title}</p>
           </div>
         );
 
@@ -101,7 +111,7 @@ export const ContentViewer = ({ content, onComplete, isCompleted }: ContentViewe
             )}
           </div>
         </div>
-        
+
         <button
           onClick={() => onComplete(content.id)}
           className={cn(
@@ -117,9 +127,7 @@ export const ContentViewer = ({ content, onComplete, isCompleted }: ContentViewe
       </div>
 
       {/* Área do conteúdo */}
-      <div className="p-6">
-        {renderContent()}
-      </div>
+      <div className="p-6">{renderContent()}</div>
     </div>
   );
 };
