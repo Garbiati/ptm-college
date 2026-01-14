@@ -1,0 +1,283 @@
+// ============================================
+// PTM College - Prisma Schema
+// ============================================
+// Este arquivo define o esquema do banco de dados
+// para a plataforma de treinamento médico.
+//
+// Banco de dados: SQLite (desenvolvimento)
+// Para produção, considere migrar para PostgreSQL
+// ============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// Modelo de Usuário
+// ============================================
+// Representa médicos e diretores da plataforma
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   // Hash bcrypt
+  name      String
+  role      String   @default("doctor") // "doctor" | "director"
+  avatar    String?
+  crm       String
+  specialty String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relacionamentos
+  createdModules   TrainingModule[]   @relation("ModuleCreator")
+  progress         UserProgress[]
+  assessmentAttempts AssessmentAttempt[]
+  sessions         Session[]
+
+  @@map("users")
+}
+
+// ============================================
+// Sessões de Autenticação
+// ============================================
+// Armazena tokens JWT ativos para gerenciar sessões
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  token        String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  lastAccessAt DateTime @default(now())
+  userAgent    String?
+  ipAddress    String?
+
+  // Relacionamento
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@map("sessions")
+}
+
+// ============================================
+// Categorias de Treinamento
+// ============================================
+// Agrupa módulos por área de conhecimento
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String
+  icon        String   @default("book")
+  color       String   @default("#3b82f6")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relacionamentos
+  modules TrainingModule[]
+
+  @@map("categories")
+}
+
+// ============================================
+// Módulos de Treinamento
+// ============================================
+// Representa um curso/módulo completo
+model TrainingModule {
+  id                String   @id @default(cuid())
+  title             String
+  description       String
+  thumbnail         String?
+  isPublished       Boolean  @default(false)
+  order             Int      @default(0)
+  estimatedDuration Int      @default(30) // minutos
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relacionamentos
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  
+  createdById String
+  createdBy   User   @relation("ModuleCreator", fields: [createdById], references: [id])
+  
+  contents   Content[]
+  assessment Assessment?
+  progress   UserProgress[]
+
+  @@index([categoryId])
+  @@index([createdById])
+  @@index([isPublished])
+  @@map("training_modules")
+}
+
+// ============================================
+// Conteúdos do Módulo
+// ============================================
+// Materiais de aprendizagem (textos, PDFs, vídeos)
+model Content {
+  id        String   @id @default(cuid())
+  type      String   // "text" | "pdf" | "image" | "video"
+  title     String
+  data      String   // URL ou texto markdown
+  order     Int      @default(0)
+  duration  Int?     // minutos estimados
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relacionamento
+  moduleId String
+  module   TrainingModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@index([moduleId])
+  @@map("contents")
+}
+
+// ============================================
+// Avaliação do Módulo
+// ============================================
+// Quiz/prova associada ao módulo
+model Assessment {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  passingScore Int      @default(70) // porcentagem 0-100
+  maxAttempts  Int      @default(3)
+  timeLimit    Int?     // minutos (null = sem limite)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relacionamento 1:1 com módulo
+  moduleId String         @unique
+  module   TrainingModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  // Relacionamentos
+  questions Question[]
+  attempts  AssessmentAttempt[]
+
+  @@map("assessments")
+}
+
+// ============================================
+// Questões da Avaliação
+// ============================================
+// Perguntas de múltipla escolha
+model Question {
+  id              String   @id @default(cuid())
+  text            String
+  explanation     String?  // Explicação após resposta
+  order           Int      @default(0)
+  correctOptionId String   // ID da opção correta
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relacionamento
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
+  // Relacionamentos
+  options QuestionOption[]
+  answers UserAnswer[]
+
+  @@index([assessmentId])
+  @@map("questions")
+}
+
+// ============================================
+// Opções de Resposta
+// ============================================
+// Alternativas para cada questão
+model QuestionOption {
+  id        String   @id @default(cuid())
+  text      String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  // Relacionamento
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@map("question_options")
+}
+
+// ============================================
+// Progresso do Usuário
+// ============================================
+// Acompanha o progresso em cada módulo
+model UserProgress {
+  id                String   @id @default(cuid())
+  status            String   @default("not-started") // "not-started" | "in-progress" | "completed" | "failed"
+  completedContents String   @default("[]") // JSON array de IDs
+  startedAt         DateTime @default(now())
+  completedAt       DateTime?
+  lastAccessedAt    DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relacionamentos
+  userId   String
+  user     User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  moduleId String
+  module   TrainingModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+  @@index([userId])
+  @@index([moduleId])
+  @@map("user_progress")
+}
+
+// ============================================
+// Tentativas de Avaliação
+// ============================================
+// Registra cada tentativa do usuário na prova
+model AssessmentAttempt {
+  id          String   @id @default(cuid())
+  score       Int      // porcentagem 0-100
+  passed      Boolean  @default(false)
+  startedAt   DateTime @default(now())
+  completedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  // Relacionamentos
+  userId String
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
+  answers UserAnswer[]
+
+  @@index([userId])
+  @@index([assessmentId])
+  @@map("assessment_attempts")
+}
+
+// ============================================
+// Respostas do Usuário
+// ============================================
+// Armazena cada resposta dada pelo usuário
+model UserAnswer {
+  id               String   @id @default(cuid())
+  selectedOptionId String
+  isCorrect        Boolean
+  createdAt        DateTime @default(now())
+
+  // Relacionamentos
+  attemptId String
+  attempt   AssessmentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId])
+  @@index([questionId])
+  @@map("user_answers")
+}

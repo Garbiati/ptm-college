@@ -1,144 +1,307 @@
-import { User, TrainingModule, Category, UserProgress, ApiResponse } from '@/types';
-import usersData from '@/data/users.json';
-import categoriesData from '@/data/categories.json';
-import modulesData from '@/data/training-modules.json';
-import progressData from '@/data/user-progress.json';
+// ============================================
+// PTM College - Cliente de API
+// ============================================
+// Funções utilitárias para chamadas à API
+// Centraliza lógica de fetch e tratamento de erros
+// ============================================
 
-// Simula delay de rede
-const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+import { User, TrainingModule, Category, UserProgress, ApiResponse, DashboardStats } from '@/types';
+
+// ============================================
+// Configuração
+// ============================================
+
+const API_BASE = '/api';
+
+/**
+ * Helper para obter token de autenticação
+ */
+function getAuthToken(): string | null {
+  if (typeof window === 'undefined') return null;
+  return localStorage.getItem('ptm-token');
+}
+
+/**
+ * Helper para fazer requisições autenticadas
+ */
+async function fetchWithAuth<T>(url: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
+  try {
+    const token = getAuthToken();
+    const headers: HeadersInit = {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    };
+
+    if (token) {
+      (headers as Record<string, string>)['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_BASE}${url}`, {
+      ...options,
+      headers,
+    });
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Erro na requisição:', error);
+    return {
+      success: false,
+      error: 'Erro de conexão',
+    };
+  }
+}
 
 // ============================================
 // Usuários
 // ============================================
-export async function getUsers(): Promise<ApiResponse<User[]>> {
-  await delay(200);
-  return { success: true, data: usersData.users as User[] };
+
+/**
+ * Busca dados do usuário atual
+ */
+export async function getCurrentUser(): Promise<ApiResponse<User>> {
+  return fetchWithAuth<User>('/auth/me');
 }
 
-export async function getUserById(id: string): Promise<ApiResponse<User | null>> {
-  await delay(100);
-  const user = usersData.users.find(u => u.id === id) as User | undefined;
-  return { success: true, data: user || null };
-}
-
-export async function getUserByEmail(email: string): Promise<ApiResponse<User | null>> {
-  await delay(100);
-  const user = usersData.users.find(u => u.email === email) as User | undefined;
-  return { success: true, data: user || null };
+/**
+ * Busca usuário por ID (apenas diretores)
+ */
+export async function getUserById(id: string): Promise<ApiResponse<User>> {
+  return fetchWithAuth<User>(`/users/${id}`);
 }
 
 // ============================================
 // Categorias
 // ============================================
+
+/**
+ * Lista todas as categorias
+ */
 export async function getCategories(): Promise<ApiResponse<Category[]>> {
-  await delay(150);
-  return { success: true, data: categoriesData.categories as Category[] };
+  return fetchWithAuth<Category[]>('/categories');
 }
 
-export async function getCategoryById(id: string): Promise<ApiResponse<Category | null>> {
-  await delay(100);
-  const category = categoriesData.categories.find(c => c.id === id) as Category | undefined;
-  return { success: true, data: category || null };
+/**
+ * Busca categoria por ID
+ */
+export async function getCategoryById(id: string): Promise<ApiResponse<Category>> {
+  const response = await getCategories();
+  if (response.success && response.data) {
+    const category = response.data.find(c => c.id === id);
+    return category
+      ? { success: true, data: category }
+      : { success: false, error: 'Categoria não encontrada' };
+  }
+  return { success: false, error: response.error };
 }
 
 // ============================================
 // Módulos de Treinamento
 // ============================================
-export async function getModules(): Promise<ApiResponse<TrainingModule[]>> {
-  await delay(300);
-  return { success: true, data: modulesData.modules as unknown as TrainingModule[] };
+
+/**
+ * Lista todos os módulos
+ * @param options - Filtros opcionais
+ */
+export async function getModules(options?: {
+  published?: boolean;
+  categoryId?: string;
+}): Promise<ApiResponse<TrainingModule[]>> {
+  const params = new URLSearchParams();
+  if (options?.published !== undefined) {
+    params.set('published', String(options.published));
+  }
+  if (options?.categoryId) {
+    params.set('categoryId', options.categoryId);
+  }
+  const query = params.toString();
+  return fetchWithAuth<TrainingModule[]>(`/modules${query ? `?${query}` : ''}`);
 }
 
+/**
+ * Lista apenas módulos publicados
+ */
 export async function getPublishedModules(): Promise<ApiResponse<TrainingModule[]>> {
-  await delay(300);
-  const published = modulesData.modules.filter(m => m.isPublished) as unknown as TrainingModule[];
-  return { success: true, data: published };
+  return getModules({ published: true });
 }
 
-export async function getModuleById(id: string): Promise<ApiResponse<TrainingModule | null>> {
-  await delay(200);
-  const trainingModule = modulesData.modules.find(m => m.id === id) as unknown as
-    | TrainingModule
-    | undefined;
-  return { success: true, data: trainingModule || null };
+/**
+ * Busca módulo por ID
+ */
+export async function getModuleById(id: string): Promise<ApiResponse<TrainingModule>> {
+  return fetchWithAuth<TrainingModule>(`/modules/${id}`);
 }
 
+/**
+ * Lista módulos por categoria
+ */
 export async function getModulesByCategory(
   categoryId: string
 ): Promise<ApiResponse<TrainingModule[]>> {
-  await delay(250);
-  const modules = modulesData.modules.filter(
-    m => m.categoryId === categoryId
-  ) as unknown as TrainingModule[];
-  return { success: true, data: modules };
+  return getModules({ categoryId });
+}
+
+/**
+ * Cria novo módulo (apenas diretores)
+ */
+export async function createModule(
+  data: Partial<TrainingModule>
+): Promise<ApiResponse<TrainingModule>> {
+  return fetchWithAuth<TrainingModule>('/modules', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+/**
+ * Atualiza módulo existente (apenas diretores)
+ */
+export async function updateModule(
+  id: string,
+  data: Partial<TrainingModule>
+): Promise<ApiResponse<TrainingModule>> {
+  return fetchWithAuth<TrainingModule>(`/modules/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+}
+
+/**
+ * Remove módulo (apenas diretores)
+ */
+export async function deleteModule(id: string): Promise<ApiResponse<void>> {
+  return fetchWithAuth<void>(`/modules/${id}`, {
+    method: 'DELETE',
+  });
 }
 
 // ============================================
 // Progresso do Usuário
 // ============================================
+
+/**
+ * Busca progresso do usuário
+ */
 export async function getUserProgress(userId: string): Promise<ApiResponse<UserProgress[]>> {
-  await delay(200);
-  const progress = progressData.progress.filter(
-    p => p.userId === userId
-  ) as unknown as UserProgress[];
-  return { success: true, data: progress };
+  return fetchWithAuth<UserProgress[]>(`/progress/${userId}`);
 }
 
+/**
+ * Busca progresso de um módulo específico
+ */
 export async function getModuleProgress(
   userId: string,
   moduleId: string
 ): Promise<ApiResponse<UserProgress | null>> {
-  await delay(150);
-  const progress = progressData.progress.find(
-    p => p.userId === userId && p.moduleId === moduleId
-  ) as unknown as UserProgress | undefined;
-  return { success: true, data: progress || null };
+  return fetchWithAuth<UserProgress | null>(`/progress/${userId}?moduleId=${moduleId}`);
+}
+
+/**
+ * Atualiza progresso do usuário
+ */
+export async function updateProgress(
+  userId: string,
+  data: { moduleId: string; completedContentId?: string; status?: string }
+): Promise<ApiResponse<UserProgress>> {
+  return fetchWithAuth<UserProgress>(`/progress/${userId}`, {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+// ============================================
+// Avaliações
+// ============================================
+
+/**
+ * Submete respostas de avaliação
+ */
+export async function submitAssessment(
+  assessmentId: string,
+  answers: Array<{ questionId: string; selectedOptionId: string }>
+): Promise<
+  ApiResponse<{
+    attemptId: string;
+    score: number;
+    passed: boolean;
+    passingScore: number;
+    correctCount: number;
+    totalQuestions: number;
+    attemptsUsed: number;
+    maxAttempts: number;
+    results: Array<{
+      questionId: string;
+      questionText: string;
+      selectedOptionId: string;
+      correctOptionId: string;
+      isCorrect: boolean;
+      explanation?: string;
+    }>;
+  }>
+> {
+  return fetchWithAuth(`/assessments/${assessmentId}/submit`, {
+    method: 'POST',
+    body: JSON.stringify({ answers }),
+  });
 }
 
 // ============================================
 // Estatísticas do Dashboard
 // ============================================
-export async function getDashboardStats(userId: string): Promise<
-  ApiResponse<{
-    totalModules: number;
-    completedModules: number;
-    inProgressModules: number;
-    averageScore: number;
-    totalTrainingHours: number;
+
+/**
+ * Busca estatísticas do dashboard
+ */
+export async function getDashboardStats(userId: string): Promise<ApiResponse<DashboardStats>> {
+  return fetchWithAuth<DashboardStats>(`/stats/${userId}`);
+}
+
+// ============================================
+// Categorias - CRUD Completo
+// ============================================
+
+/**
+ * Cria nova categoria (apenas diretores)
+ */
+export async function createCategory(data: {
+  name: string;
+  slug: string;
+  description: string;
+  icon?: string;
+  color?: string;
+}): Promise<ApiResponse<Category>> {
+  return fetchWithAuth<Category>('/categories', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+/**
+ * Atualiza categoria existente (apenas diretores)
+ */
+export async function updateCategory(
+  id: string,
+  data: Partial<{
+    name: string;
+    slug: string;
+    description: string;
+    icon: string;
+    color: string;
+    order: number;
   }>
-> {
-  await delay(300);
+): Promise<ApiResponse<Category>> {
+  return fetchWithAuth<Category>(`/categories/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+}
 
-  const allModules = modulesData.modules.filter(m => m.isPublished);
-  const userProgressList = progressData.progress.filter(p => p.userId === userId);
-
-  const completed = userProgressList.filter(p => p.status === 'completed').length;
-  const inProgress = userProgressList.filter(p => p.status === 'in-progress').length;
-
-  // Calcula média de notas
-  const allAttempts = userProgressList.flatMap(p => p.assessmentAttempts);
-  const passedAttempts = allAttempts.filter(a => a.passed);
-  const averageScore =
-    passedAttempts.length > 0
-      ? passedAttempts.reduce((sum, a) => sum + a.score, 0) / passedAttempts.length
-      : 0;
-
-  // Calcula horas de treinamento
-  const completedModuleIds = userProgressList
-    .filter(p => p.status === 'completed')
-    .map(p => p.moduleId);
-  const totalMinutes = allModules
-    .filter(m => completedModuleIds.includes(m.id))
-    .reduce((sum, m) => sum + m.estimatedDuration, 0);
-
-  return {
-    success: true,
-    data: {
-      totalModules: allModules.length,
-      completedModules: completed,
-      inProgressModules: inProgress,
-      averageScore: Math.round(averageScore),
-      totalTrainingHours: Math.round((totalMinutes / 60) * 10) / 10,
-    },
-  };
+/**
+ * Remove categoria (apenas diretores)
+ * Nota: Não permite remover categorias com módulos associados
+ */
+export async function deleteCategory(id: string): Promise<ApiResponse<void>> {
+  return fetchWithAuth<void>(`/categories/${id}`, {
+    method: 'DELETE',
+  });
 }

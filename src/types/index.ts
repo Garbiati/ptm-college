@@ -82,13 +82,13 @@ export interface Assessment {
 // Progresso do Usuário
 export interface UserProgress {
   id: string;
-  odule: string;
   moduleId: string;
   userId: string;
   completedContents: string[]; // IDs dos conteúdos completados
   assessmentAttempts: AssessmentAttempt[];
   startedAt: string;
   completedAt?: string;
+  lastAccessedAt?: string;
   status: 'not-started' | 'in-progress' | 'completed' | 'failed';
 }
 

@@ -5,6 +5,8 @@ interface ContainerProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
   padding?: boolean;
+  /** Usar largura total em mobile (sem max-width até breakpoint sm) */
+  fluidMobile?: boolean;
 }
 
 const sizeClasses = {
@@ -18,14 +20,21 @@ const sizeClasses = {
 /**
  * Container responsivo para layout consistente
  * Aplica padding horizontal e centraliza conteúdo
+ * Com fluidMobile=true, usa largura total em mobile com padding mínimo
  */
-export const Container = ({ children, className, size = 'xl', padding = true }: ContainerProps) => {
+export const Container = ({
+  children,
+  className,
+  size = 'xl',
+  padding = true,
+  fluidMobile = false,
+}: ContainerProps) => {
   return (
     <div
       className={cn(
-        sizeClasses[size],
+        fluidMobile ? `sm:${sizeClasses[size]}` : sizeClasses[size],
         'mx-auto w-full',
-        padding && 'px-4 sm:px-6 lg:px-8',
+        padding && (fluidMobile ? 'px-3 sm:px-6 lg:px-8' : 'px-4 sm:px-6 lg:px-8'),
         className
       )}
     >

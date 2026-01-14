@@ -35,7 +35,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="bg-portal-hero text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PHBhdGggZD0iTTM2IDM0djZoLTZWMzRoLTRWMjhoNHYtNmg2djZoNHY2aC00eiIvPjwvZz48L2c+PC9zdmc+')] opacity-50"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-28 relative">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-10 sm:py-16 md:py-20 lg:py-28 relative">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 mb-4 sm:mb-6 backdrop-blur-sm">
               <span className="w-2 h-2 bg-[#E07850] rounded-full animate-pulse"></span>
@@ -81,7 +81,7 @@ export default function Home() {
       {/* Welcome back section for authenticated users */}
       {isAuthenticated && (
         <section className="py-6 sm:py-8 bg-[#4A9BD9]/5 border-b border-[#4A9BD9]/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="min-w-0">
                 <h2 className="text-lg sm:text-xl font-semibold text-[#0D2137]">
@@ -109,8 +109,8 @@ export default function Home() {
       )}
 
       {/* Features Section */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-16 md:py-20 lg:py-24 bg-white">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-12">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0D2137] mb-3 sm:mb-4">
               Recursos da Plataforma
@@ -139,8 +139,8 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 sm:py-16 bg-[#0D2137]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-10 sm:py-16 bg-[#0D2137]">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 text-center">
           <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4">
             Pronto para começar?
           </h2>
@@ -158,8 +158,8 @@ export default function Home() {
       </section>
 
       {/* Demo Credentials */}
-      <section className="py-6 sm:py-8 bg-[#4A9BD9]/10 border-t border-[#4A9BD9]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-5 sm:py-8 bg-[#4A9BD9]/10 border-t border-[#4A9BD9]/20">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs sm:text-sm text-[#0D2137] font-medium mb-2">
               🔑 Credenciais para Demo (POC)

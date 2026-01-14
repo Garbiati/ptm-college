@@ -38,11 +38,29 @@ Portal Treinamentos é uma plataforma educacional para treinamento de médicos q
 # Instale as dependências
 npm install
 
+# Configure o banco de dados
+npm run db:push
+
+# Popule o banco com dados iniciais
+npm run db:seed
+
 # Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
 Acesse [http://localhost:3000](http://localhost:3000) no navegador.
+
+### Variáveis de Ambiente
+
+Copie o arquivo `.env.example` para `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Variáveis disponíveis:
+- `DATABASE_URL`: URL de conexão com o banco de dados (padrão: SQLite)
+- `JWT_SECRET`: Chave secreta para tokens JWT (gere uma chave segura em produção)
 
 ## 🔑 Credenciais de Demo
 
@@ -56,6 +74,9 @@ Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
 - **Framework**: Next.js 14 (App Router)
 - **Linguagem**: TypeScript (strict mode)
+- **Banco de Dados**: SQLite (desenvolvimento) / PostgreSQL (produção)
+- **ORM**: Prisma 5
+- **Autenticação**: JWT com cookies HttpOnly
 - **Estilização**: Tailwind CSS (mobile-first)
 - **Estado**: React Context API
 - **Testes**: Jest + Testing Library
@@ -68,6 +89,13 @@ Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 ```
 src/
 ├── app/                    # Páginas (App Router)
+│   ├── api/               # API Routes (backend)
+│   │   ├── auth/          # Autenticação (login, logout, me)
+│   │   ├── modules/       # CRUD de módulos
+│   │   ├── categories/    # CRUD de categorias
+│   │   ├── progress/      # Progresso do usuário
+│   │   ├── assessments/   # Avaliações e submissões
+│   │   └── stats/         # Estatísticas do dashboard
 │   ├── login/             # Página de login
 │   ├── training/          # Área de treinamentos
 │   ├── progress/          # Progresso do usuário
@@ -77,11 +105,87 @@ src/
 │   ├── training/         # Componentes de treinamento
 │   ├── assessment/       # Componentes de avaliação
 │   └── layout/           # Header e Footer
-├── contexts/             # React Context
-├── lib/                   # Utilitários e API
+├── contexts/             # React Context (AuthContext)
+├── lib/                   # Utilitários
+│   ├── api.ts            # Cliente de API
+│   ├── auth.ts           # Utilitários de autenticação JWT
+│   ├── prisma.ts         # Cliente Prisma singleton
+│   ├── constants.ts      # Constantes globais
+│   └── utils.ts          # Funções utilitárias
 ├── types/                 # TypeScript types
-└── data/                  # Mock data (JSON)
+└── data/                  # Dados de referência (JSON)
+
+prisma/
+├── schema.prisma         # Schema do banco de dados
+├── seed.ts               # Script de seed inicial
+└── dev.db                # Banco SQLite (desenvolvimento)
 ```
+
+## 🗄️ Banco de Dados
+
+### Comandos Prisma
+
+```bash
+npm run db:push      # Aplica schema no banco (desenvolvimento)
+npm run db:seed      # Popula banco com dados iniciais
+npm run db:studio    # Abre interface visual do Prisma
+npm run db:generate  # Regenera cliente Prisma
+```
+
+### Schema do Banco
+
+O banco de dados possui as seguintes entidades:
+
+- **User**: Usuários (médicos e diretores)
+- **Session**: Sessões de autenticação
+- **Category**: Categorias de módulos
+- **TrainingModule**: Módulos de treinamento
+- **Content**: Conteúdos dos módulos (texto, PDF, imagem, vídeo)
+- **Assessment**: Avaliações de cada módulo
+- **Question**: Questões das avaliações
+- **QuestionOption**: Opções de resposta
+- **UserProgress**: Progresso do usuário em cada módulo
+- **AssessmentAttempt**: Tentativas de avaliação
+- **UserAnswer**: Respostas do usuário
+
+## 🔐 Autenticação
+
+O sistema utiliza JWT (JSON Web Tokens) para autenticação:
+
+1. **Login**: POST `/api/auth/login` - Retorna token JWT
+2. **Logout**: POST `/api/auth/logout` - Invalida sessão
+3. **Verificação**: GET `/api/auth/me` - Retorna usuário autenticado
+
+O token é armazenado em cookie HttpOnly e também no localStorage para uso no frontend.
+
+## 📡 API Endpoints
+
+### Autenticação
+- `POST /api/auth/login` - Login com email/senha
+- `POST /api/auth/logout` - Logout (invalida sessão)
+- `GET /api/auth/me` - Retorna usuário autenticado
+
+### Módulos
+- `GET /api/modules` - Lista todos os módulos
+- `POST /api/modules` - Cria novo módulo (requer director)
+- `GET /api/modules/[id]` - Detalhes do módulo
+- `PUT /api/modules/[id]` - Atualiza módulo (requer director)
+- `DELETE /api/modules/[id]` - Remove módulo (requer director)
+
+### Categorias
+- `GET /api/categories` - Lista categorias
+- `POST /api/categories` - Cria categoria (requer director)
+
+### Progresso
+- `GET /api/progress/[userId]` - Progresso do usuário
+- `POST /api/progress/[userId]` - Atualiza progresso
+
+### Avaliações
+- `GET /api/assessments/[id]` - Detalhes da avaliação
+- `POST /api/assessments/[id]/submit` - Submete respostas
+
+### Estatísticas
+- `GET /api/stats/[userId]` - Estatísticas do dashboard
 
 ## 📝 Scripts Disponíveis
 
@@ -97,12 +201,18 @@ npm run test         # Executa testes
 npm run test:watch   # Testes em modo watch
 npm run test:coverage # Testes com coverage
 npm run validate     # Lint + Format + Test + Build
+npm run db:push      # Aplica schema no banco
+npm run db:seed      # Popula banco com dados
+npm run db:studio    # Interface visual do Prisma
+npm run db:generate  # Regenera cliente Prisma
 ```
 
 ## 🎯 Roadmap
 
 - [x] Estrutura inicial do projeto
-- [x] Sistema de autenticação (mock)
+- [x] Sistema de autenticação JWT
+- [x] Backend com Prisma + SQLite
+- [x] API REST completa
 - [x] Listagem de módulos de treinamento
 - [x] Visualização de conteúdo
 - [x] Sistema de avaliação (Quiz)
@@ -111,10 +221,9 @@ npm run validate     # Lint + Format + Test + Build
 - [x] Testes unitários com Jest
 - [x] Pre-commit hooks com Husky
 - [x] Responsividade mobile-first
-- [ ] Persistência de dados (localStorage)
 - [ ] Upload de arquivos
 - [ ] Relatórios de desempenho
-- [ ] Integração com backend real
+- [ ] Migração para PostgreSQL (produção)
 
 ## 🧪 Qualidade de Código
 

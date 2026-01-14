@@ -16,21 +16,23 @@ export default function LoginPage() {
     e.preventDefault();
     setError('');
 
-    const success = await login(email, password);
+    const result = await login(email, password);
 
-    if (success) {
+    if (result.success) {
       router.push('/training');
     } else {
-      setError('Email ou senha inválidos');
+      setError(result.error || 'Email ou senha inválidos');
     }
   };
 
   const handleQuickLogin = async (userEmail: string, userPassword: string) => {
     setEmail(userEmail);
     setPassword(userPassword);
-    const success = await login(userEmail, userPassword);
-    if (success) {
+    const result = await login(userEmail, userPassword);
+    if (result.success) {
       router.push('/training');
+    } else {
+      setError(result.error || 'Erro ao fazer login');
     }
   };
 

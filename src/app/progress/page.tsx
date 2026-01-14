@@ -48,9 +48,9 @@ export default function ProgressPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12">
         <Card>
-          <CardContent className="p-12 text-center">
+          <CardContent className="p-8 sm:p-12 text-center">
             <span className="text-4xl mb-4 block">🔒</span>
             <h3 className="text-lg font-medium text-gray-900 mb-2">Acesso Restrito</h3>
             <p className="text-gray-500">Faça login para ver seu progresso.</p>
@@ -62,7 +62,7 @@ export default function ProgressPage() {
 
   if (isLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="animate-pulse">
           <div className="h-8 bg-gray-200 rounded w-1/3 mb-8"></div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
@@ -76,15 +76,17 @@ export default function ProgressPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#0D2137]">Meu Progresso</h1>
-        <p className="text-gray-600">Acompanhe sua evolução nos treinamentos</p>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#0D2137]">Meu Progresso</h1>
+        <p className="text-sm sm:text-base text-gray-600">
+          Acompanhe sua evolução nos treinamentos
+        </p>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <Card>
           <CardContent className="p-4 text-center">
             <div className="text-3xl font-bold text-[#0D2137]">{stats.totalModules}</div>
@@ -118,10 +120,10 @@ export default function ProgressPage() {
       </div>
 
       {/* Progress Overview */}
-      <Card className="mb-8">
-        <CardContent className="p-6">
-          <h2 className="font-semibold text-[#0D2137] mb-4">Progresso Geral</h2>
-          <div className="flex items-center gap-4">
+      <Card className="mb-6 sm:mb-8">
+        <CardContent className="p-4 sm:p-6">
+          <h2 className="font-semibold text-[#0D2137] mb-3 sm:mb-4">Progresso Geral</h2>
+          <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex-1">
               <ProgressBar
                 value={stats.completedModules}
@@ -131,13 +133,13 @@ export default function ProgressPage() {
               />
             </div>
             <div className="text-right">
-              <span className="text-2xl font-bold text-[#00A651]">
+              <span className="text-xl sm:text-2xl font-bold text-[#00A651]">
                 {stats.totalModules > 0
                   ? Math.round((stats.completedModules / stats.totalModules) * 100)
                   : 0}
                 %
               </span>
-              <p className="text-sm text-gray-500">completo</p>
+              <p className="text-xs sm:text-sm text-gray-500">completo</p>
             </div>
           </div>
         </CardContent>
@@ -146,8 +148,10 @@ export default function ProgressPage() {
       {/* Modules Progress List */}
       <Card>
         <CardContent className="p-0">
-          <div className="px-6 py-4 border-b border-gray-100">
-            <h2 className="font-semibold text-gray-900">Histórico de Treinamentos</h2>
+          <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-100">
+            <h2 className="font-semibold text-gray-900 text-sm sm:text-base">
+              Histórico de Treinamentos
+            </h2>
           </div>
 
           {progress.length === 0 ? (

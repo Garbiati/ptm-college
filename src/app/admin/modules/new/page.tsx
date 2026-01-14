@@ -1,58 +1,121 @@
+// ============================================
+// PTM College - Criar Novo Módulo
+// ============================================
+// Página para criar novo módulo de treinamento
+// Usa o ModuleForm para entrada de dados
+// ============================================
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
-import { Button, Card, CardContent, CardHeader, CardTitle, Input } from '@/components/ui';
-import { generateId } from '@/lib/utils';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui';
+import { ModuleForm, ModuleFormData } from '@/components/admin';
+import { getCategories, createModule } from '@/lib/api';
+import { Category } from '@/types';
 
+/**
+ * NewModulePage - Página de criação de novo módulo
+ *
+ * Funcionalidades:
+ * - Formulário completo com validação
+ * - Editor de conteúdos inline
+ * - Salvamento real no backend
+ * - Feedback de sucesso/erro
+ *
+ * Acesso: Apenas diretores
+ */
 export default function NewModulePage() {
   const { user, isAuthenticated } = useAuth();
   const router = useRouter();
 
-  const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    category: 'cat-1',
-    estimatedDuration: 30,
-  });
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Redirecionar se não for diretor
-  if (!isAuthenticated || user?.role !== 'director') {
-    router.push('/');
-    return null;
-  }
+  // Carrega categorias
+  useEffect(() => {
+    // Redirecionar se não for diretor
+    if (!isAuthenticated || user?.role !== 'director') {
+      router.push('/');
+      return;
+    }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSaving(true);
-
-    // Simular salvamento
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    const newModule = {
-      id: generateId(),
-      ...formData,
-      categoryId: formData.category,
-      contents: [],
-      isPublished: false,
-      order: 1,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      createdBy: user?.id,
+    const loadCategories = async () => {
+      setIsLoading(true);
+      const response = await getCategories();
+      if (response.success && response.data) {
+        setCategories(response.data);
+      } else {
+        setError('Erro ao carregar categorias');
+      }
+      setIsLoading(false);
     };
 
-    // TODO: Salvar no backend quando disponível
-    // Por enquanto, apenas redireciona
-    void newModule; // Evitar erro de variável não utilizada
+    loadCategories();
+  }, [isAuthenticated, user?.role, router]);
 
+  /**
+   * Salva o módulo no backend
+   */
+  const handleSubmit = async (data: ModuleFormData) => {
+    setIsSaving(true);
+    setError(null);
+
+    try {
+      const response = await createModule({
+        title: data.title,
+        description: data.description,
+        categoryId: data.categoryId,
+        thumbnail: data.thumbnail,
+        estimatedDuration: data.estimatedDuration,
+        isPublished: data.isPublished,
+        contents: data.contents,
+      });
+
+      if (response.success) {
+        // Redireciona para a página de edição ou lista
+        router.push(`/admin`);
+      } else {
+        setError(response.error || 'Erro ao criar módulo');
+      }
+    } catch (err) {
+      console.error('Erro ao criar módulo:', err);
+      setError('Erro de conexão. Tente novamente.');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  /**
+   * Cancela e volta para o admin
+   */
+  const handleCancel = () => {
     router.push('/admin');
   };
 
+  // Verifica autenticação
+  if (!isAuthenticated || user?.role !== 'director') {
+    return null;
+  }
+
+  // Loading state
+  if (isLoading) {
+    return (
+      <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
+        <div className="animate-pulse">
+          <div className="h-4 bg-gray-200 rounded w-1/4 mb-6"></div>
+          <div className="h-64 bg-gray-200 rounded-xl"></div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
       {/* Breadcrumb */}
       <nav className="mb-6">
         <ol className="flex items-center gap-2 text-sm">
@@ -66,83 +129,56 @@ export default function NewModulePage() {
         </ol>
       </nav>
 
+      {/* Mensagem de erro */}
+      {error && (
+        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+          <p className="text-red-800 flex items-center gap-2">
+            <span>❌</span> {error}
+          </p>
+        </div>
+      )}
+
+      {/* Formulário */}
       <Card>
         <CardHeader>
           <CardTitle>Criar Novo Módulo de Treinamento</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <Input
-              label="Título do Módulo"
-              placeholder="Ex: Código de Vestimenta para Telemedicina"
-              value={formData.title}
-              onChange={e => setFormData(prev => ({ ...prev, title: e.target.value }))}
-              required
-            />
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
-              <textarea
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]"
-                placeholder="Descreva o conteúdo e objetivos deste módulo..."
-                value={formData.description}
-                onChange={e => setFormData(prev => ({ ...prev, description: e.target.value }))}
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Categoria</label>
-              <select
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                value={formData.category}
-                onChange={e => setFormData(prev => ({ ...prev, category: e.target.value }))}
-              >
-                <option value="cat-1">📋 Normas e Procedimentos</option>
-                <option value="cat-2">👔 Apresentação Profissional</option>
-                <option value="cat-3">💻 Tecnologia e Plataforma</option>
-                <option value="cat-4">⚖️ Ética e Compliance</option>
-                <option value="cat-5">🏥 Casos Clínicos</option>
-              </select>
-            </div>
-
-            <Input
-              label="Duração Estimada (minutos)"
-              type="number"
-              min="5"
-              max="180"
-              value={formData.estimatedDuration}
-              onChange={e =>
-                setFormData(prev => ({ ...prev, estimatedDuration: parseInt(e.target.value) }))
-              }
-              required
-            />
-
-            <div className="flex items-center justify-between pt-4 border-t">
-              <Link href="/admin">
-                <Button variant="outline" type="button">
-                  Cancelar
-                </Button>
+          {categories.length === 0 ? (
+            <div className="text-center py-8">
+              <span className="text-4xl mb-3 block">📁</span>
+              <h3 className="font-semibold text-gray-900 mb-2">Nenhuma categoria encontrada</h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Crie pelo menos uma categoria antes de criar módulos.
+              </p>
+              <Link href="/admin" className="text-blue-600 hover:underline">
+                Voltar e criar categoria
               </Link>
-              <Button type="submit" isLoading={isSaving}>
-                Criar Módulo
-              </Button>
             </div>
-          </form>
+          ) : (
+            <ModuleForm
+              categories={categories}
+              onSubmit={handleSubmit}
+              onCancel={handleCancel}
+              isLoading={isSaving}
+            />
+          )}
         </CardContent>
       </Card>
 
-      {/* Info Card */}
+      {/* Card informativo */}
       <Card className="mt-6">
         <CardContent className="p-4">
           <div className="flex items-start gap-3">
             <span className="text-2xl">💡</span>
             <div className="text-sm text-gray-600">
-              <p className="font-medium text-gray-900 mb-1">Próximos passos</p>
-              <p>
-                Após criar o módulo, você poderá adicionar conteúdos (textos, PDFs, imagens) e
-                configurar a avaliação com questões de múltipla escolha.
-              </p>
+              <p className="font-medium text-gray-900 mb-1">Dicas para criar um bom módulo</p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>Use títulos claros e descritivos</li>
+                <li>Organize conteúdos em uma sequência lógica</li>
+                <li>Adicione textos, PDFs e imagens para enriquecer o material</li>
+                <li>Revise todo o conteúdo antes de publicar</li>
+              </ul>
             </div>
           </div>
         </CardContent>

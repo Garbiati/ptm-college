@@ -74,7 +74,7 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
 
   if (isLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
         <div className="animate-pulse">
           <div className="h-8 bg-gray-200 rounded w-1/2 mb-4"></div>
           <div className="h-4 bg-gray-200 rounded w-3/4 mb-8"></div>
@@ -89,7 +89,7 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
 
   if (!module) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
         <Card>
           <CardContent className="p-12 text-center">
             <span className="text-4xl mb-4 block">🔍</span>
@@ -108,7 +108,7 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
 
   if (showAssessment && module.assessment) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-12">
         <QuizPlayer
           assessment={module.assessment}
           onComplete={handleAssessmentComplete}
@@ -119,7 +119,7 @@ export default function TrainingDetailPage({ params }: TrainingDetailPageProps) 
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
       {/* Breadcrumb */}
       <nav className="mb-6">
         <ol className="flex items-center gap-2 text-sm">

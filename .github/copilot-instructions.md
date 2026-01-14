@@ -9,6 +9,8 @@ Plataforma educacional para treinamento de médicos que atuam em telemedicina. O
 ## Stack Tecnológica
 - **Framework**: Next.js 14 com App Router
 - **Linguagem**: TypeScript (strict mode)
+- **Banco de Dados**: SQLite (dev) / PostgreSQL (prod) com Prisma 5
+- **Autenticação**: JWT com jose (Edge Runtime compatível)
 - **Estilização**: Tailwind CSS (mobile-first)
 - **Estado**: React Hooks + Context API
 - **Testes**: Jest + Testing Library
@@ -43,10 +45,19 @@ npm run validate     # Executa todos acima
 ```
 src/
 ├── app/                    # App Router (Next.js 14)
+│   ├── api/               # API Routes (backend)
+│   │   ├── auth/          # login, logout, me
+│   │   ├── modules/       # CRUD de módulos
+│   │   ├── categories/    # CRUD de categorias (incluindo [id])
+│   │   ├── progress/      # Progresso do usuário
+│   │   ├── assessments/   # Avaliações
+│   │   └── stats/         # Estatísticas
 │   ├── login/             # Página de login
 │   ├── training/          # Área de treinamentos
 │   ├── progress/          # Progresso do médico
 │   ├── admin/             # Área do diretor
+│   │   ├── page.tsx      # Dashboard de gerenciamento
+│   │   └── modules/      # CRUD de módulos (new, [id])
 │   └── layout.tsx         # Layout principal
 ├── components/            # Componentes React
 │   ├── ui/               # Componentes base reutilizáveis
@@ -58,18 +69,34 @@ src/
 │   │   ├── Skeleton.tsx  # Loading states
 │   │   ├── EmptyState.tsx # Estados vazios
 │   │   └── index.ts      # Re-exports
+│   ├── admin/            # Componentes administrativos
+│   │   ├── ModuleForm.tsx     # Formulário de módulo
+│   │   ├── ContentEditor.tsx  # Editor de conteúdo
+│   │   ├── CategoryModal.tsx  # Modal de categoria
+│   │   ├── ModuleCard.tsx     # Card de módulo
+│   │   ├── CategoryBadge.tsx  # Badge de categoria
+│   │   ├── AdminStats.tsx     # Cards de estatísticas
+│   │   ├── DeleteConfirmModal.tsx # Modal de confirmação
+│   │   └── index.ts           # Re-exports
 │   ├── training/         # Componentes de treinamento
 │   ├── assessment/       # Componentes de avaliação
 │   └── layout/           # Header (com menu mobile) e Footer
 ├── contexts/             # React Context (AuthContext)
 ├── hooks/                # Custom React Hooks
 ├── lib/
-│   ├── api.ts           # Funções de acesso a dados
+│   ├── api.ts           # Cliente de API (fetch com auth)
+│   ├── auth.ts          # Utilitários JWT (login, logout, verify)
+│   ├── prisma.ts        # Cliente Prisma singleton
 │   ├── constants.ts     # CORES, BREAKPOINTS, CONFIGS (usar sempre!)
 │   └── utils.ts         # Funções utilitárias + utils.test.ts
 ├── types/
 │   └── index.ts         # Todos os tipos centralizados
-└── data/                 # Mock data (JSON)
+└── data/                 # Dados de referência (JSON)
+
+prisma/
+├── schema.prisma        # Schema do banco de dados
+├── seed.ts              # Script de seed inicial
+└── dev.db               # Banco SQLite (desenvolvimento)
 ```
 
 ## Credenciais de Demo (POC)
@@ -183,9 +210,24 @@ interface Assessment {
 
 ### Ao adicionar funcionalidades:
 1. Primeiro, adicione tipos em `/src/types/index.ts`
-2. Depois, atualize mock data em `/src/data`
-3. Adicione funções de API em `/src/lib/api.ts`
-4. Por fim, implemente componentes e páginas
+2. Depois, atualize schema Prisma se necessário
+3. Adicione/atualize API routes em `/src/app/api/`
+4. Atualize funções de API em `/src/lib/api.ts`
+5. Por fim, implemente componentes e páginas
+
+### Ao criar novas API routes:
+1. Use o padrão RESTful (GET, POST, PUT, DELETE)
+2. Importe `prisma` de `/src/lib/prisma`
+3. Use `verifyAuth` de `/src/lib/auth` para rotas protegidas
+4. Retorne sempre `{ success: boolean, data?: T, error?: string }`
+5. Use transações (`prisma.$transaction`) para operações múltiplas
+6. NUNCA use `module` como nome de variável (reservado Next.js)
+
+### Ao modificar banco de dados:
+1. Edite `/prisma/schema.prisma`
+2. Execute `npm run db:push` para aplicar
+3. Execute `npm run db:generate` para regenerar cliente
+4. Atualize seed se necessário (`/prisma/seed.ts`)
 
 ### Ao criar novas páginas:
 1. Use o App Router (pasta `/src/app`)
@@ -210,11 +252,62 @@ interface Assessment {
 npm run dev      # Iniciar desenvolvimento (http://localhost:3000)
 npm run build    # Build para produção
 npm run lint     # Verificar código
+npm run db:push  # Aplicar schema no banco
+npm run db:seed  # Popular banco com dados
+npm run db:studio # Interface visual do Prisma
+```
+
+## 🗄️ Backend e Banco de Dados
+
+### Schema do Banco (Prisma)
+O schema completo está em `/prisma/schema.prisma`. Principais entidades:
+
+- **User**: Usuários com role (director/doctor)
+- **Session**: Sessões JWT para autenticação
+- **Category**: Categorias de módulos
+- **TrainingModule**: Módulos de treinamento
+- **Content**: Conteúdos (text, pdf, image, video)
+- **Assessment**: Avaliações com questões
+- **Question/QuestionOption**: Questões e opções
+- **UserProgress**: Progresso do usuário
+- **AssessmentAttempt/UserAnswer**: Tentativas e respostas
+
+### Autenticação JWT
+A autenticação usa JWT com cookies HttpOnly:
+
+```typescript
+// Em API routes protegidas:
+import { verifyAuth } from '@/lib/auth';
+
+export async function GET(request: NextRequest) {
+  const payload = await verifyAuth(request);
+  if (!payload) {
+    return NextResponse.json(
+      { success: false, error: 'Não autorizado' },
+      { status: 401 }
+    );
+  }
+  // payload contém: userId, role
+}
+```
+
+### Padrão de API Routes
+```typescript
+// GET - Listar ou buscar
+// POST - Criar
+// PUT - Atualizar
+// DELETE - Remover
+
+// Sempre retorne:
+{ success: true, data: {...} }
+{ success: false, error: 'Mensagem de erro' }
 ```
 
 ## Roadmap POC
 - [x] Estrutura inicial do projeto
-- [x] Autenticação mock com Context API
+- [x] Autenticação JWT com banco de dados
+- [x] Backend com Prisma + SQLite
+- [x] API REST completa
 - [x] Listagem de módulos de treinamento
 - [x] Visualização de conteúdo
 - [x] Sistema de avaliação (Quiz)
@@ -223,14 +316,32 @@ npm run lint     # Verificar código
 - [x] Testes unitários com Jest
 - [x] Pre-commit hooks com Husky
 - [x] Responsividade mobile-first
-- [ ] Persistência de dados (localStorage)
+- [x] CRUD completo de categorias
+- [x] CRUD completo de módulos com conteúdos
 - [ ] Upload de arquivos (PDFs, imagens)
 - [ ] Relatórios de desempenho
+- [ ] Migração para PostgreSQL (produção)
+
+## Documentação Adicional
+
+Para instruções detalhadas sobre funcionalidades específicas, consulte:
+
+- [Gestão de Conteúdo (Admin)](../docs/ADMIN-CONTENT-MANAGEMENT.md) - Documentação completa do sistema de gerenciamento de módulos e categorias
+- [Configuração de Domínio](../docs/DOMAIN-SETUP.md) - Instruções para configuração de domínio personalizado
 
 ## Próximos Passos para Produção
-1. Integrar backend real (API REST ou GraphQL)
-2. Implementar autenticação JWT
-3. Adicionar upload de arquivos (S3 ou similar)
-4. Implementar notificações
-5. Adicionar relatórios e analytics
-6. Implementar certificados de conclusão
+1. Migrar de SQLite para PostgreSQL
+2. Adicionar upload de arquivos (S3 ou similar)
+3. Implementar notificações por email
+4. Adicionar relatórios e analytics
+5. Implementar certificados de conclusão
+- [ ] Upload de arquivos (PDFs, imagens)
+- [ ] Relatórios de desempenho
+- [ ] Migração para PostgreSQL (produção)
+
+## Próximos Passos para Produção
+1. Migrar de SQLite para PostgreSQL
+2. Adicionar upload de arquivos (S3 ou similar)
+3. Implementar notificações por email
+4. Adicionar relatórios e analytics
+5. Implementar certificados de conclusão
